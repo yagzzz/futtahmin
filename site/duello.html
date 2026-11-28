@@ -1,0 +1,285 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <script src="js/seo.js?v=3" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/duello.css?v=1">
+<title>Düello – Ortak Futbolcuyu Bul | Fut Tahmin</title>
+<meta name="description" content="Arkadaşınla bir düello odasında buluş. İki kulüpte de oynamış ortak futbolcuyu rakibinden önce tahmin et.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#142620">
+<link rel="canonical" href="https://futtahmin.com/duello.html">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Düello – Ortak Futbolcuyu Bul | Fut Tahmin">
+<meta property="og:description" content="Arkadaşınla bir düello odasında buluş. İki kulüpte de oynamış ortak futbolcuyu rakibinden önce tahmin et.">
+<meta property="og:url" content="https://futtahmin.com/duello.html">
+<meta property="og:image" content="https://futtahmin.com/favicon.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Düello – Ortak Futbolcuyu Bul | Fut Tahmin","description":"Arkadaşınla bir düello odasında buluş. İki kulüpte de oynamış ortak futbolcuyu rakibinden önce tahmin et.","url":"https://futtahmin.com/duello.html","inLanguage":"tr-TR"}</script>
+<link rel="stylesheet" href="css/ui.css?v=20260910.1">
+<meta name="twitter:image" content="https://futtahmin.com/favicon.png"></head>
+<body><a class="skip-link" href="#main">İçeriğe geç</a>
+
+<!-- ────────────────────── NAV ─────────────────────── -->
+<nav class="main-nav game-nav" aria-label="Ana menü">
+  <a class="nav-logo" href="index.html"><b class="club-mark">FT</b><span>Fut Tahmin</span></a>
+  <div class="nav-links"><a href="index.html#oyunlar">Oyunlar</a><a href="index.html#rehberler">Rehberler</a><a href="index.html#leaderboard">Sıralama</a><a href="account.html">Hesabım</a></div>
+  <div class="game-nav-right">
+    <div data-fz-auth style="margin-right:10px;"></div>
+    <div class="room-badge" id="roomBadge" style="display:none;">
+      <i class="fas fa-door-open"></i> <span id="roomIdText">—</span>
+    </div>
+    <div class="conn-status" id="connStatus" style="display:none;">
+      <span class="conn-dot"></span> <span id="connStatusText">Bağlı</span>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="duello-main">
+
+  <!-- ═══════════════════ LANDING ═══════════════════ -->
+  <section id="screenLanding" class="duello-screen active">
+    <div class="duello-hero">
+      <div class="duello-hero-icon">⚔️</div>
+      <h1>Düello: ortak futbolcuyu bul</h1>
+      <p class="duello-hero-sub">
+        Bir arkadaşınla 1'e 1 karşılaş! İkiniz de birer takım seçin,
+        kariyerinde o iki takımda da oynamış bir futbolcuyu ilk bilen turu kazansın.
+      </p>
+    </div>
+
+    <div class="duello-choice-grid">
+      <div class="duello-choice-card">
+        <div class="choice-icon"><i class="fas fa-door-open"></i></div>
+        <h3>Oda Kur</h3>
+        <p>Yeni bir oda aç, kodu arkadaşınla paylaş.</p>
+        <button class="btn-primary" id="btnCreateRoom">
+          <i class="fas fa-plus"></i> Oda Kur
+        </button>
+      </div>
+      <div class="duello-choice-card">
+        <div class="choice-icon"><i class="fas fa-right-to-bracket"></i></div>
+        <h3>Odaya Katıl</h3>
+        <p>Arkadaşının paylaştığı oda kodunu gir.</p>
+        <div class="join-input-row">
+          <input type="text" id="joinCodeInput" placeholder="Örn: ABC234" minlength="4" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Oda kodu">
+          <button class="btn-secondary" id="btnJoinRoom">
+            <i class="fas fa-arrow-right"></i> Katıl
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="duello-status-msg" id="landingStatusMsg"></div>
+  </section>
+
+  <!-- ═══════════════════ HOST AYARLARI ═══════════════════ -->
+  <section id="screenHostSettings" class="duello-screen">
+    <div class="settings-card">
+      <div class="room-code-display">
+        <span class="room-code-label">Oda Kodu</span>
+        <span class="room-code-value" id="hostRoomCode">—</span>
+        <button class="btn-copy" id="btnCopyCode" title="Kopyala" aria-label="Oda kodunu kopyala"><i class="fas fa-copy" aria-hidden="true"></i> Kopyala</button>
+      </div>
+      <p class="settings-hint" id="guestJoinedHint">Arkadaşının katılmasını bekliyor…</p>
+
+      <div class="settings-grid" id="settingsGrid" style="display:none;">
+        <div class="settings-group">
+          <label>⏱️ Tur Süresi</label>
+          <div class="pill-group" data-setting="duration">
+            <button class="pill" data-value="20">20sn</button>
+            <button class="pill" data-value="30">30sn</button>
+            <button class="pill active" data-value="45">45sn</button>
+            <button class="pill" data-value="60">60sn</button>
+            <button class="pill" data-value="0">Süresiz</button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <label>🎮 Oyun Modu</label>
+          <div class="pill-group" data-setting="mode">
+            <button class="pill active" data-value="race">🏎️ İlk Yazan Kazanır</button>
+            <button class="pill" data-value="buzzer">🛑 Durdur Butonu</button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <label>🔁 Tur Sayısı</label>
+          <div class="pill-group" data-setting="rounds">
+            <button class="pill" data-value="5">5</button>
+            <button class="pill active" data-value="10">10</button>
+            <button class="pill" data-value="15">15</button>
+            <button class="pill" data-value="20">20</button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <label>♻️ Aynı Oyuncu Tekrar Cevap Olabilir mi?</label>
+          <div class="pill-group" data-setting="allowRepeat">
+            <button class="pill active" data-value="yes">Evet</button>
+            <button class="pill" data-value="no">Hayır</button>
+          </div>
+        </div>
+
+        <div class="settings-group settings-group-wide">
+          <label>🏆 Hangi Liglerden Takım Seçilebilir?</label>
+          <div class="league-check-grid" id="leagueCheckGrid"></div>
+        </div>
+      </div>
+
+      <button class="btn-primary btn-large" id="btnStartGame" style="display:none;">
+        <i class="fas fa-play"></i> Oyunu Başlat
+      </button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ GUEST BEKLEME ═══════════════════ -->
+  <section id="screenGuestWaiting" class="duello-screen">
+    <div class="waiting-card">
+      <div class="waiting-spinner"></div>
+      <h3>Odaya bağlanıldı!</h3>
+      <p>Oda sahibi ayarları yapıyor, oyun az sonra başlayacak…</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ SKOR ÇUBUĞU (oyun boyunca sabit) ═══════════════════ -->
+  <div class="scoreboard-bar" id="scoreboardBar" style="display:none;">
+    <div class="score-side" id="scoreYou">
+      <span class="score-name">Sen</span>
+      <span class="score-value" id="scoreYouValue">0</span>
+    </div>
+    <div class="score-mid">
+      <span id="roundIndicator">Tur 1 / 10</span>
+    </div>
+    <div class="score-side" id="scoreOpp">
+      <span class="score-name">Rakip</span>
+      <span class="score-value" id="scoreOppValue">0</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ TAKIM SEÇİMİ ═══════════════════ -->
+  <section id="screenClubPick" class="duello-screen">
+    <div class="pick-card">
+      <h2>Bir Takım Seç</h2>
+      <p class="pick-hint">Rakibinle birlikte, o takım ile bir başka takımda ortak oynamış bir oyuncuyu bulmaya çalışacaksınız.</p>
+      <div class="club-autocomplete-wrap">
+        <input type="text" id="clubPickInput" placeholder="Takım adı yaz…" autocomplete="off" aria-label="Seçeceğin takım">
+        <div class="club-suggestions" id="clubSuggestions"></div>
+      </div>
+      <button class="btn-primary btn-large" id="btnConfirmClub" disabled>
+        <i class="fas fa-check"></i> Onayla
+      </button>
+      <p class="pick-status" id="pickStatusMsg"></p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ TAHMİN EKRANI ═══════════════════ -->
+  <section id="screenGuessing" class="duello-screen">
+    <div class="guess-card">
+      <div class="matchup-row">
+        <div class="matchup-club" id="matchupClubA">Takım A</div>
+        <div class="matchup-vs">VS</div>
+        <div class="matchup-club" id="matchupClubB">Takım B</div>
+      </div>
+      <div class="matchup-question">Kariyerinde bu iki takımda da oynamış oyuncu kim?</div>
+
+      <div class="timer-wrap" id="timerWrap">
+        <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
+        <span class="timer-text" id="timerText">45</span>
+      </div>
+
+      <!-- İlk Yazan Kazanır modu -->
+      <div id="raceModeUI" class="guess-mode-ui">
+        <div class="guess-autocomplete-wrap">
+          <input type="text" id="guessInput" placeholder="Oyuncu adı yaz…" autocomplete="off" aria-label="Futbolcu tahminin">
+          <div class="guess-suggestions" id="guessSuggestions"></div>
+        </div>
+        <button class="btn-primary btn-large" id="btnSubmitGuess">
+          <i class="fas fa-bolt"></i> Gönder
+        </button>
+      </div>
+
+      <!-- Durdur Butonu modu -->
+      <div id="buzzerModeUI" class="guess-mode-ui" style="display:none;">
+        <button class="btn-buzzer" id="btnBuzz">🛑 DUR!</button>
+        <div id="buzzerAnswerRow" style="display:none;">
+          <div class="guess-autocomplete-wrap">
+            <input type="text" id="buzzerGuessInput" placeholder="Oyuncu adı yaz…" autocomplete="off" aria-label="Durdur modunda futbolcu tahminin">
+            <div class="guess-suggestions" id="buzzerGuessSuggestions"></div>
+          </div>
+          <button class="btn-primary btn-large" id="btnSubmitBuzzerGuess">
+            <i class="fas fa-check"></i> Cevapla
+          </button>
+        </div>
+        <p class="buzzer-status" id="buzzerStatusMsg"></p>
+      </div>
+
+      <button class="btn-secondary btn-large btn-pass-round" id="btnPassRound">
+        <i class="fas fa-forward"></i> Turu Pas Geç
+      </button>
+
+      <div class="guess-log" id="guessLog"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ TUR SONUCU ═══════════════════ -->
+  <section id="screenRoundResult" class="duello-screen">
+    <div class="result-card">
+      <div class="result-icon" id="resultIcon">🏆</div>
+      <h2 id="resultTitle">Tur Sonucu</h2>
+      <p id="resultSubtitle"></p>
+      <div id="resultPlayerCard" style="display:none;"></div>
+      <div class="valid-answers-box" id="validAnswersBox"></div>
+      <button class="btn-primary btn-large" id="btnNextRound">
+        <i class="fas fa-arrow-right"></i> Sıradaki Tur
+      </button>
+      <p class="pick-status" id="nextRoundWaitMsg"></p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ OYUN SONU ═══════════════════ -->
+  <section id="screenGameOver" class="duello-screen">
+    <div class="gameover-card">
+      <div class="gameover-icon" id="gameoverIcon">🎉</div>
+      <h2 id="gameoverTitle">Oyun Bitti!</h2>
+      <div class="final-score-row">
+        <div class="final-score-side">
+          <span class="final-score-name">Sen</span>
+          <span class="final-score-value" id="finalScoreYou">0</span>
+        </div>
+        <div class="final-score-side">
+          <span class="final-score-name">Rakip</span>
+          <span class="final-score-value" id="finalScoreOpp">0</span>
+        </div>
+      </div>
+      <div class="gameover-actions">
+        <a href="duello.html" class="btn-primary"><i class="fas fa-rotate"></i> Yeni Oyun</a>
+        <a href="index.html" class="btn-secondary"><i class="fas fa-house"></i> Ana Sayfa</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="game-editorial" aria-labelledby="duello-guide">
+    <p class="eyebrow">İKİ KULÜP / BİR KARİYER</p><h2 id="duello-guide">Düelloda neyi arıyoruz?</h2>
+    <p>Bir oda kurup kodunu arkadaşınla paylaş veya sana gelen koda katıl. Takımlar seçildiğinde hedef, kariyerinde iki kulüpte de oynamış bir futbolcu bulmak. Aynı sezonda ya da aynı takım arkadaşlarıyla oynamış olması gerekmez: bağlantı, futbolcunun kulüp geçmişidir.</p>
+    <p>Oda ayarlarında tur süresini ve cevap biçimini birlikte belirleyin. Hız modunda yazmaya hazır olmak, durdur modunda ise cevabından emin olmak önem kazanır. Oda bağlantıları ağ koşullarına ve bağlantı hizmetlerine bağlıdır; kişisel bilgilerini oda adı ya da mesaj olarak paylaşma.</p>
+    <a href="duello-rehberi.html">Ortak oyuncu bulma ve oda hazırlığı rehberi →</a>
+    <noscript><p>Düello JavaScript ve ağ bağlantısı gerektirir. Rehber JavaScript olmadan okunabilir.</p></noscript>
+  </section>
+</main>
+
+
+
+
+
+
+
+<footer class="club-footer"><div class="footer-top"><div><a class="footer-wordmark" href="index.html">FUT TAHMİN<span>FUTBOL BİLGİ KULÜBÜ</span></a><p>Tribünde konuştuğun futbol,<br>burada oyuna dönüşür.</p></div><nav aria-label="Altbilgi oyunlar"><h2>OYUN SALONU</h2><a href="tahmin.html">Oyuncu Tahmini</a><a href="duello.html">Düello</a><a href="draft.html">Menajer Ligi</a></nav><nav aria-label="Altbilgi bilgi"><h2>KULÜP NOTLARI</h2><a href="index.html#rehberler">Oyun rehberleri</a><a href="account.html">Hesabım</a><a href="privacy.html">Gizlilik ve veriler</a><a href="terms.html">Kullanım koşulları</a><a href="contact.html">İletişim</a></nav></div><div class="footer-bottom"><p>Bağımsız futbol oyunları. Kulüp veya liglerle resmî bağlantı yoktur.</p><p>Veriler oyun amaçlıdır; güncel veya kesin olmayabilir.</p></div></footer>
+<script src="js/server-store.js?v=20260910.1"></script>
+<script src="js/bootstrap.js?v=20260910.1" data-scripts='["js/accounts.js?v=5", "js/players.js?v=10", "js/player-meta.js?v=10", "js/peer-room.js?v=3", "js/duello.js?v=5"]'></script></body>
+</html>

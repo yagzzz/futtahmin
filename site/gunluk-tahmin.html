@@ -1,0 +1,319 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="js/seo.js?v=3" defer></script>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="stylesheet" href="css/style.css?v=20260910.1">
+<title>Günlük Tahmin – Günün Futbolcusunu Bul | Fut Tahmin</title>
+<meta name="description" content="Her gün tek futbolcu, altı tahmin hakkı. Günlük Fut Tahmin oyununu tamamla ve yarın yeni oyuncuyla tekrar dene.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#142620">
+<link rel="canonical" href="https://futtahmin.com/gunluk-tahmin.html">
+<link rel="icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Günlük Tahmin – Günün Futbolcusunu Bul | Fut Tahmin">
+<meta property="og:description" content="Her gün tek futbolcu, altı tahmin hakkı. Günlük Fut Tahmin oyununu tamamla ve yarın yeni oyuncuyla tekrar dene.">
+<meta property="og:url" content="https://futtahmin.com/gunluk-tahmin.html">
+<meta property="og:image" content="https://futtahmin.com/favicon.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Günlük Tahmin – Günün Futbolcusunu Bul | Fut Tahmin","description":"Her gün tek futbolcu, altı tahmin hakkı. Günlük Fut Tahmin oyununu tamamla ve yarın yeni oyuncuyla tekrar dene.","url":"https://futtahmin.com/gunluk-tahmin.html","inLanguage":"tr-TR"}</script>
+<link rel="stylesheet" href="css/ui.css?v=20260910.1">
+<meta name="twitter:image" content="https://futtahmin.com/favicon.png"></head>
+<body data-daily-game="true"><a class="skip-link" href="#main">İçeriğe geç</a>
+
+<!-- ────────────────────── NAV ─────────────────────── -->
+<nav class="main-nav game-nav" aria-label="Ana menü">
+  <a class="nav-logo" href="index.html"><b class="club-mark">FT</b><span>Fut Tahmin</span></a>
+  <div class="nav-links"><a href="index.html#oyunlar">Oyunlar</a><a href="index.html#rehberler">Rehberler</a><a href="index.html#leaderboard">Sıralama</a><a href="account.html">Hesabım</a></div>
+  <div class="game-nav-right">
+    <div data-fz-auth style="margin-right:10px;"></div>
+    <div class="score-pill">
+      <div class="pill-item">
+        <span class="pill-icon">⭐</span>
+        <span class="pill-value score-val" id="scoreDisplay">0</span>
+      </div>
+      <div class="pill-item">
+        <span class="pill-icon">🔥</span>
+        <span class="pill-value streak-val" id="streakDisplay">0</span>
+      </div>
+      <div class="pill-item">
+        <span class="pill-icon">💎</span>
+        <span class="pill-value" id="sessionScoreDisplay" style="color:var(--accent-blue)">0</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ─────────────────── ANA OYUN ─────────────────── -->
+<main id="main" class="game-main">
+
+  <!-- SOL PANEL -->
+  <aside class="game-left">
+
+    <!-- Oyuncu Görseli -->
+    <div class="player-visual">
+      <div class="image-area" id="imageContainer">
+        <img id="playerImage" alt="Kimliği tahmin edilecek futbolcu" width="320" height="320" decoding="async" referrerpolicy="no-referrer">
+        <div id="playerSilhouette">
+          <span style="font-size:3.5rem">🕵️</span>
+          <span class="silhouette-text">Gizli Oyuncu</span>
+        </div>
+        <div class="blur-overlay" id="blurOverlay"></div>
+      </div>
+      <div class="blur-status">
+        <span id="blurLevelText">🔍 Bulanıklık: 30px</span>
+      </div>
+      <div class="guess-counter-wrap">
+        <div class="guess-dots" id="guessCounter"></div>
+        <div class="guess-counter-text" id="guessCounterText">— tahmin kaldı</div>
+      </div>
+      <div class="guess-progress">
+        <div class="guess-progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+
+    <!-- Bilgi Kartları -->
+    <div class="info-cards">
+      <div class="info-cards-title">
+        <i class="fas fa-info-circle"></i> Oyuncu Bilgileri
+      </div>
+      <div class="info-cards-grid">
+        <div class="info-card" data-key="nationality">
+          <div class="info-card-icon">🌍</div>
+          <div class="info-card-label">Milliyet</div>
+          <div class="info-value">?</div>
+        </div>
+        <div class="info-card" data-key="position">
+          <div class="info-card-icon">⚽</div>
+          <div class="info-card-label">Mevki</div>
+          <div class="info-value">?</div>
+        </div>
+        <div class="info-card" data-key="club">
+          <div class="info-card-icon">🏟️</div>
+          <div class="info-card-label">Takım</div>
+          <div class="info-value">?</div>
+        </div>
+        <div class="info-card" data-key="league">
+          <div class="info-card-icon">🏆</div>
+          <div class="info-card-label">Lig</div>
+          <div class="info-value">?</div>
+        </div>
+        <div class="info-card" data-key="age">
+          <div class="info-card-icon">🎂</div>
+          <div class="info-card-label">Yaş</div>
+          <div class="info-value">?</div>
+        </div>
+        <div class="info-card" data-key="marketValue">
+          <div class="info-card-icon">💰</div>
+          <div class="info-card-label">Piyasa Değeri</div>
+          <div class="info-value">?</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- İpucu Butonları -->
+    <div class="hints-card">
+      <div class="hints-title">
+        <i class="fas fa-lightbulb"></i> İpuçları
+      </div>
+      <div class="hints-grid">
+        <button class="hint-btn" id="hintBtn0">
+          <span class="hint-icon">💡</span>
+          <span class="hint-text">İpucu 1</span>
+        </button>
+        <button class="hint-btn" id="hintBtn1">
+          <span class="hint-icon">💡</span>
+          <span class="hint-text">İpucu 2</span>
+        </button>
+        <button class="hint-btn" id="hintBtn2">
+          <span class="hint-icon">💡</span>
+          <span class="hint-text">İpucu 3</span>
+        </button>
+        <button class="hint-btn" id="hintBtn3">
+          <span class="hint-icon">💡</span>
+          <span class="hint-text">İpucu 4</span>
+        </button>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- SAĞ PANEL -->
+  <section class="game-right">
+
+    <!-- Tahmin Girişi -->
+    <div class="guess-input-card daily-game-heading">
+      <p class="eyebrow">GÜNLÜK TAHMİN · 6 HAK</p>
+      <div class="daily-countdown" id="dailyCountdown" aria-live="polite"><span>Yeni Günlük Tahmine:</span> <strong id="dailyCountdownValue">--:--:--</strong></div>
+      <h1 class="game-heading"><i class="fas fa-calendar-day" aria-hidden="true"></i> Günün futbolcusu</h1>
+      <div class="search-wrapper">
+        <div class="search-input-row">
+          <span class="search-icon"><i class="fas fa-search"></i></span>
+          <input
+            type="text"
+            id="searchInput"
+            aria-label="Tahmin edeceğin futbolcunun adı"
+            placeholder="Oyuncu adı yaz…"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button id="guessBtn">
+            <i class="fas fa-paper-plane"></i> Tahmin
+          </button>
+        </div>
+        <div id="searchDropdown"></div>
+      </div>
+      <div id="gameStatus" style="margin-top:0.6rem;font-size:0.82rem;color:var(--text-muted);"></div>
+    </div>
+
+    <!-- Tahmin Geçmişi -->
+    <div class="guess-history-card">
+      <div class="guess-history-header">
+        <h3><i class="fas fa-history"></i> Tahminler</h3>
+        <div class="guess-legend">
+          <div class="legend-item"><span class="legend-dot exact"></span> Tam</div>
+          <div class="legend-item"><span class="legend-dot close"></span> Yakın</div>
+          <div class="legend-item"><span class="legend-dot none"></span> Yanlış</div>
+        </div>
+      </div>
+
+      <!-- Kolon Başlıkları -->
+      <div class="guess-columns-header">
+        <div class="col-head">Oyuncu</div>
+        <div class="col-head">Ülke</div>
+        <div class="col-head">Mevki</div>
+        <div class="col-head">Takım</div>
+        <div class="col-head">Lig</div>
+        <div class="col-head">Yaş</div>
+        <div class="col-head">Değer</div>
+      </div>
+
+      <div id="guessHistory">
+        <div class="empty-guesses">
+          <i class="fas fa-search"></i>
+          <p>Tahminlerin burada görünecek</p>
+          <p class="hint-legend">
+            <span class="legend-dot exact"></span> Tam eşleşme &nbsp;
+            <span class="legend-dot close"></span> Yakın &nbsp;
+            <span class="legend-dot none"></span> Yanlış
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<!-- ──────────────── KAZANMA MODALI ──────────────── -->
+<div class="modal-overlay" id="winModal">
+  <div class="modal-box">
+    <div class="modal-icon">🎉</div>
+    <h2 class="modal-title" style="color:var(--accent-green)">Tebrikler!</h2>
+    <p class="modal-subtitle">Oyuncuyu doğru tahmin ettin!</p>
+
+    <img id="win-player-img" class="modal-player-img" alt="Doğru cevap olan futbolcu" width="120" height="120" decoding="async" referrerpolicy="no-referrer">
+    <div class="modal-player-name" id="win-player-name">—</div>
+    <div class="modal-player-club" id="win-club">—</div>
+
+    <div class="modal-stats">
+      <div class="modal-stat">
+        <div class="modal-stat-label">Tahmin Sayısı</div>
+        <div class="modal-stat-value green" id="win-guess-count">—</div>
+      </div>
+      <div class="modal-stat">
+        <div class="modal-stat-label">Kazanılan Puan</div>
+        <div class="modal-stat-value gold" id="win-score">—</div>
+      </div>
+    </div>
+
+    <div id="win-streak" style="font-size:1.1rem;font-weight:700;color:var(--accent-gold);margin-bottom:1.5rem;">🔥 0 Seri</div>
+
+    <div class="modal-actions">
+      <button class="btn-modal-primary new-game-btn">
+        <i class="fas fa-redo"></i> Yeni Oyun
+      </button>
+      <a href="index.html" class="btn-modal-secondary">
+        <i class="fas fa-home"></i> Ana Sayfa
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ──────────────── KAYBETME MODALI ─────────────── -->
+<div class="modal-overlay" id="loseModal">
+  <div class="modal-box">
+    <div class="modal-icon">😔</div>
+    <h2 class="modal-title" style="color:var(--accent-red)">Kaybettin!</h2>
+    <p class="modal-subtitle">Tahmin hakkın doldu. Doğru cevap:</p>
+
+    <img id="lose-player-img" class="modal-player-img" alt="Doğru cevap olan futbolcu" width="120" height="120" decoding="async" referrerpolicy="no-referrer" style="border-color:var(--accent-red);box-shadow:0 0 20px rgba(248,81,73,0.2);">
+    <div class="modal-player-name" id="lose-player-name">—</div>
+    <div class="modal-player-club" id="lose-club">—</div>
+
+    <div class="modal-info-grid">
+      <div class="modal-info-item">
+        <div class="modal-info-label">Mevki</div>
+        <div class="modal-info-value" id="lose-position">—</div>
+      </div>
+      <div class="modal-info-item">
+        <div class="modal-info-label">Lig</div>
+        <div class="modal-info-value" id="lose-league">—</div>
+      </div>
+      <div class="modal-info-item">
+        <div class="modal-info-label">Piyasa Değeri</div>
+        <div class="modal-info-value" id="lose-value">—</div>
+      </div>
+      <div class="modal-info-item">
+        <div class="modal-info-label">Seri Sıfırlandı</div>
+        <div class="modal-info-value" style="color:var(--accent-red)">💔 0</div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-modal-primary new-game-btn">
+        <i class="fas fa-redo"></i> Tekrar Dene
+      </button>
+      <a href="index.html" class="btn-modal-secondary">
+        <i class="fas fa-home"></i> Ana Sayfa
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ──────────────── GÜNLÜK SONUÇ MODALI ──────────────── -->
+<div class="modal-overlay" id="dailyResultModal" aria-live="polite">
+  <div class="modal-box daily-result-box">
+    <div class="modal-icon" id="daily-result-icon">🏁</div>
+    <p class="eyebrow" id="daily-result-label">GÜNLÜK TAHMİN</p>
+    <h2 class="modal-title" id="daily-result-title">Günlük oyun tamamlandı</h2>
+    <p class="modal-subtitle" id="daily-result-message">Yarın tekrar gel.</p>
+    <img id="daily-result-img" class="modal-player-img" alt="Günün futbolcusu" width="120" height="120" decoding="async" referrerpolicy="no-referrer">
+    <div class="modal-player-name" id="daily-result-name">—</div>
+    <div class="modal-player-club" id="daily-result-club">—</div>
+    <div class="modal-actions">
+      <a href="index.html" class="btn-modal-secondary"><i class="fas fa-home"></i> Ana Sayfaya Dön</a>
+      <a href="tahmin.html" class="btn-modal-primary"><i class="fas fa-play"></i> Serbest Tahmin'i Oyna</a>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────────── SCRIPTS ───────────────────── -->
+<section class="game-editorial" aria-labelledby="tahmin-guide">
+  <p class="eyebrow">FOTOĞRAF / İPUCU / TAHMİN</p><h2 id="tahmin-guide">Bulanık fotoğraftan futbolcu tahmin et</h2>
+  <p>Oyuncu Tahmininde fotoğraftaki futbolcunun adını arama alanından seçersin. Tahmin geçmişindeki milliyet, mevki, takım ve lig eşleşmeleri aramanı daraltmana yardım eder. Tek bir forma rengine güvenmek yerine fotoğrafı bilgi kartlarıyla birlikte oku; bir görsel eski bir sezona ait olabilir.</p>
+  <p>Günlük oyun için ana sayfadaki günlük tahmin bağlantısını, yeni oyuncular denemek için serbest oyunu kullan. Zorluk ve lig filtresini ilgi alanına göre seç. Resimli modu kapatmak, görünüş yerine bilgileri karşılaştırarak oynamanın bir yoludur. Görsel açılmazsa ipuçlarıyla devam edebilirsin.</p>
+  <a href="oyuncu-tahmini-rehberi.html">İpuçlarını birlikte değerlendirme rehberini oku →</a>
+  <noscript><p>Oyuncu Tahmini JavaScript ve çalışan oyun sunucusu gerektirir. Rehber JavaScript olmadan okunabilir.</p></noscript>
+</section>
+
+
+
+
+
+
+<footer class="club-footer"><div class="footer-top"><div><a class="footer-wordmark" href="index.html">FUT TAHMİN<span>FUTBOL BİLGİ KULÜBÜ</span></a><p>Tribünde konuştuğun futbol,<br>burada oyuna dönüşür.</p></div><nav aria-label="Altbilgi oyunlar"><h2>OYUN SALONU</h2><a href="tahmin.html">Oyuncu Tahmini</a><a href="duello.html">Düello</a><a href="draft.html">Menajer Ligi</a></nav><nav aria-label="Altbilgi bilgi"><h2>KULÜP NOTLARI</h2><a href="index.html#rehberler">Oyun rehberleri</a><a href="account.html">Hesabım</a><a href="privacy.html">Gizlilik ve veriler</a><a href="terms.html">Kullanım koşulları</a><a href="contact.html">İletişim</a></nav></div><div class="footer-bottom"><p>Bağımsız futbol oyunları. Kulüp veya liglerle resmî bağlantı yoktur.</p><p>Veriler oyun amaçlıdır; güncel veya kesin olmayabilir.</p></div></footer>
+<script src="js/server-store.js?v=20260910.1"></script>
+<script src="js/bootstrap.js?v=2" data-player-scope="lazy" data-scripts='["js/accounts.js?v=5", "js/players.js?v=12", "js/player-meta.js?v=11", "js/game.js?v=17"]'></script></body>
+</html>

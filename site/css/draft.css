@@ -1,0 +1,384 @@
+/* =============================================
+   MENAJER LİGİ (DRAFT & AUCTION) STİLLERİ
+   style.css değişkenlerini kullanır
+   ============================================= */
+
+.draft-main { max-width: 1400px; margin: 0 auto; padding: 1.5rem; }
+.draft-screen { animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.btn-sm { padding: 6px 12px !important; font-size: 0.8rem !important; }
+.btn-lg { width: 100%; justify-content: center; padding: 1rem !important; font-size: 1.05rem !important; margin-top: 1rem; }
+
+.room-badge {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--bg-card); border: 1px solid var(--border-color);
+  padding: 6px 14px; border-radius: var(--radius-full);
+  font-size: 0.8rem; color: var(--text-secondary); margin-right: 0.75rem;
+}
+
+/* ── SETUP EKRANI ─────────────────────────────── */
+.setup-card {
+  max-width: 720px; margin: 2rem auto;
+  background: var(--bg-card); border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg); padding: 2.5rem;
+}
+.setup-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 0.4rem; }
+.setup-subtitle { color: var(--text-secondary); margin-bottom: 2rem; }
+.setup-group { margin-bottom: 1.75rem; }
+.setup-label { display: block; font-weight: 700; margin-bottom: 0.6rem; font-size: 0.92rem; }
+.setup-label small { display: block; font-weight: 400; color: var(--text-muted); font-size: 0.78rem; margin-top: 2px; }
+
+.choice-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.choice-btn {
+  flex: 1; min-width: 140px;
+  background: var(--bg-hover); border: 1px solid var(--border-color);
+  border-radius: var(--radius-md); padding: 0.9rem 1rem;
+  color: var(--text-secondary); text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  transition: all var(--transition); cursor: pointer;
+}
+.choice-btn i { font-size: 1.2rem; margin-bottom: 4px; color: var(--text-muted); }
+.choice-btn span { font-weight: 700; color: var(--text-primary); }
+.choice-btn small { color: var(--text-muted); font-size: 0.72rem; }
+.choice-btn:hover { border-color: var(--accent-green); }
+.choice-btn.active {
+  border-color: var(--accent-green); background: var(--accent-green-glow);
+}
+.choice-btn.active i, .choice-btn.active span { color: var(--accent-green-light); }
+
+.team-name-inputs { display: flex; flex-direction: column; gap: 0.6rem; }
+.team-name-inputs input {
+  background: var(--bg-input); border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm); padding: 0.65rem 0.9rem;
+  color: var(--text-primary); font-size: 0.9rem;
+}
+.online-note {
+  background: rgba(240,180,41,0.08); border: 1px solid rgba(240,180,41,0.3);
+  border-radius: var(--radius-md); padding: 0.9rem 1.1rem;
+  font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 1rem;
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.online-note i { color: var(--accent-gold); margin-top: 2px; }
+.online-note code { background: var(--bg-hover); padding: 1px 6px; border-radius: 4px; color: var(--accent-gold); }
+
+/* ── ODA SEÇİMİ ─────────────────────────────────────── */
+.manager-room-hero { text-align: center; margin: 3rem auto 2rem; max-width: 560px; }
+.manager-room-icon { font-size: 3.5rem; margin-bottom: 0.75rem; }
+.manager-room-hero h1 { font-size: clamp(1.6rem, 4vw, 2rem); font-weight: 800; margin-bottom: 0.5rem; }
+.manager-room-hero p { color: var(--text-secondary); line-height: 1.6; }
+.manager-room-choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 720px; margin: 0 auto; }
+.manager-room-choice-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.75rem; text-align: center; }
+.manager-room-choice-icon { color: var(--accent-green); font-size: 1.7rem; margin-bottom: 0.75rem; }
+.manager-room-choice-card h2 { font-size: 1.15rem; margin-bottom: 0.45rem; }
+.manager-room-choice-card p { color: var(--text-secondary); font-size: 0.84rem; min-height: 2.6rem; line-height: 1.5; margin-bottom: 1rem; }
+.manager-room-choice-card .btn-primary { width: 100%; justify-content: center; }
+.manager-join-input-row { display: flex; gap: 0.5rem; }
+.manager-join-input-row input { min-width: 0; flex: 1; background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.65rem; color: var(--text-primary); text-align: center; letter-spacing: 0.08em; text-transform: uppercase; }
+.manager-join-input-row .btn-secondary { flex: 0 0 auto; }
+.manager-peer-status { min-height: 1.25rem; max-width: 720px; margin: 1rem auto 0; color: var(--text-secondary); text-align: center; font-size: 0.85rem; }
+@media (max-width: 640px) { .manager-room-choice-grid { grid-template-columns: 1fr; } .manager-room-hero { margin-top: 1.5rem; } }
+
+/* ── DRAFT / AUCTION EKRANI ───────────────────── */
+.draft-layout { display: grid; grid-template-columns: 280px 1fr; gap: 1.5rem; align-items: start; }
+@media (max-width: 900px) { .draft-layout { grid-template-columns: 1fr; } }
+
+.teams-sidebar { display: flex; flex-direction: column; gap: 0.9rem; }
+.team-mini-card {
+  background: var(--bg-card); border: 1px solid var(--border-color);
+  border-radius: var(--radius-md); padding: 0.9rem 1rem;
+}
+.team-mini-card.turn-active { border-color: var(--accent-green); box-shadow: 0 0 16px var(--accent-green-glow); }
+.team-mini-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.team-mini-name { font-weight: 700; font-size: 0.92rem; }
+.team-mini-budget { font-weight: 800; color: var(--accent-gold); font-size: 0.95rem; }
+.team-mini-progress { font-size: 0.75rem; color: var(--text-muted); }
+.team-mini-bar { height: 4px; border-radius: 2px; background: var(--border-color); margin-top: 4px; overflow: hidden; }
+.team-mini-bar-fill { height: 100%; background: var(--accent-green); }
+
+.auction-center { display: flex; flex-direction: column; gap: 1rem; }
+.auction-progress { font-size: 0.8rem; color: var(--text-muted); text-align: center; }
+
+.auction-card {
+  background: var(--bg-card); border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg); padding: 2rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+  box-shadow: var(--shadow-md);
+}
+.auction-card-photo-wrap {
+  width: 140px; height: 140px; border-radius: 50%;
+  overflow: hidden; border: 3px solid var(--border-color);
+  background: var(--bg-secondary);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 0.4rem;
+}
+.auction-player-photo { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.auction-player-silhouette { font-size: 3rem; }
+.auction-player-name { font-size: 1.4rem; font-weight: 800; }
+.auction-player-meta { color: var(--text-secondary); font-size: 0.88rem; text-align: center; }
+
+.auction-price-wrap { text-align: center; margin: 0.5rem 0; }
+.auction-price-label { display: block; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.auction-price-value { font-size: 2.2rem; font-weight: 900; color: var(--accent-gold); }
+
+.auction-timer-wrap { width: 100%; max-width: 320px; text-align: center; }
+.auction-timer-bar { height: 6px; border-radius: 3px; background: var(--border-color); overflow: hidden; }
+.auction-timer-fill { height: 100%; background: linear-gradient(90deg, var(--accent-green), var(--accent-gold)); transition: width 0.2s linear; }
+.auction-timer-text { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; display: inline-block; }
+
+.auction-turn-banner {
+  font-weight: 700; font-size: 1rem; padding: 6px 16px;
+  background: var(--bg-hover); border-radius: var(--radius-full);
+  color: var(--accent-green-light);
+}
+
+.auction-actions { display: flex; gap: 1rem; width: 100%; max-width: 420px; margin-top: 0.5rem; }
+.btn-raise, .btn-pass {
+  flex: 1; padding: 0.9rem; border-radius: var(--radius-md);
+  font-weight: 700; font-size: 0.95rem;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: transform var(--transition);
+}
+.btn-raise { background: linear-gradient(135deg, var(--accent-green), var(--accent-green-dark)); color: #fff; }
+.btn-pass { background: var(--bg-hover); border: 1px solid var(--border-color); color: var(--text-secondary); }
+.btn-raise:hover, .btn-pass:hover { transform: translateY(-2px); }
+.btn-raise:disabled, .btn-pass:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+.auction-bidders { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-top: 0.5rem; }
+.bidder-chip {
+  padding: 4px 12px; border-radius: var(--radius-full); font-size: 0.78rem; font-weight: 600;
+  background: var(--bg-hover); border: 1px solid var(--border-color); color: var(--text-secondary);
+}
+.bidder-chip.active { border-color: var(--accent-green); color: var(--accent-green-light); }
+.bidder-chip.passed { opacity: 0.4; text-decoration: line-through; }
+
+.auction-log {
+  background: var(--bg-card); border: 1px solid var(--border-color);
+  border-radius: var(--radius-md); padding: 1rem;
+  max-height: 220px; overflow-y: auto;
+  font-size: 0.82rem; color: var(--text-secondary);
+  display: flex; flex-direction: column-reverse; gap: 4px;
+}
+
+/* ── TAKIM KURMA EKRANI ───────────────────────── */
+.tb-header { text-align: center; margin-bottom: 1.5rem; }
+.tb-header h2 { font-size: 1.5rem; font-weight: 800; }
+.tb-header p { color: var(--accent-green-light); font-weight: 700; margin-top: 4px; }
+.tb-layout { display: grid; grid-template-columns: 1fr 380px; gap: 1.5rem; }
+@media (max-width: 900px) { .tb-layout { grid-template-columns: 1fr; } }
+
+.tb-squad-panel, .tb-config-panel {
+  background: var(--bg-card); border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg); padding: 1.5rem;
+}
+.tb-squad-panel h3, .tb-config-panel h3 { font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--text-secondary); }
+.tb-formation-grid, .tb-bench-grid { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; }
+.slot-card {
+  background: var(--bg-hover); border: 1px solid var(--border-color);
+  border-radius: var(--radius-md); padding: 0.6rem 0.9rem;
+  min-width: 150px; font-size: 0.82rem;
+}
+.slot-card .slot-role { color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; }
+.slot-card .slot-player { font-weight: 700; margin-top: 2px; }
+.slot-card .slot-pos {
+  margin-top: 3px; font-size: 0.66rem; font-weight: 700;
+  color: var(--accent-green); letter-spacing: 0.05em;
+}
+
+/* ── İlk 11 ↔ Yedek Değişimi ─────────────────── */
+.slot-card.swappable {
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+}
+.slot-card.swappable:not(.fz-player):hover {
+  border-color: var(--text-muted);
+  transform: translateY(-1px);
+}
+.slot-card.swappable.selected {
+  border-color: var(--accent-green);
+  background: rgba(63,185,80,0.1);
+  box-shadow: 0 0 0 2px rgba(63,185,80,0.25);
+}
+.slot-card.swappable.selected::after {
+  content: '⇄'; position: absolute; top: 6px; right: 9px;
+  color: var(--accent-green); font-size: 0.9rem; font-weight: 700;
+}
+.slot-card.swappable.swap-target {
+  border-color: rgba(88,166,255,0.55);
+  background: rgba(88,166,255,0.07);
+}
+.slot-card.bench { opacity: 0.9; }
+
+.tb-swap-hint {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.76rem; color: var(--text-secondary);
+  background: rgba(88,166,255,0.06);
+  border: 1px solid rgba(88,166,255,0.22);
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.85rem; margin-bottom: 0.9rem;
+}
+.tb-swap-hint i { color: var(--accent-blue, #58a6ff); }
+
+/* ── Bildirim ─────────────────────────────────── */
+.draft-toast-host {
+  position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+  z-index: 300; display: flex; flex-direction: column; gap: 0.5rem;
+  align-items: center; pointer-events: none;
+}
+.draft-toast {
+  padding: 0.7rem 1.2rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--accent-blue, #58a6ff);
+  border-radius: var(--radius-md);
+  font-size: 0.84rem; font-weight: 500;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+  opacity: 0; transform: translateY(12px);
+  transition: all 0.26s cubic-bezier(0.2,0.8,0.2,1);
+}
+.draft-toast.show { opacity: 1; transform: none; }
+.draft-toast.warning { border-left-color: #f0b429; }
+.draft-toast.error { border-left-color: #f85149; }
+.draft-toast.success { border-left-color: #3fb950; }
+
+@media (max-width: 560px) {
+  .tb-formation-grid, .tb-bench-grid { gap: 0.45rem; }
+  .slot-card:not(.fz-player) { min-width: calc(50% - 0.25rem); flex: 1 1 calc(50% - 0.25rem); padding: 0.5rem 0.7rem; }
+}
+
+/* Pitch coordinates are absolute; generic bench-card geometry must not win. */
+#tbPitch {
+  /* Own the containing block: slot-card/hover rules must never move pitch
+     children back into flex flow (the old bottom-cluster failure). */
+  position: relative; container-type: inline-size; flex: 0 1 480px;
+  width: 100%; max-width: 480px; min-height: 440px; aspect-ratio: 2 / 3;
+  margin: 0 auto; overflow: hidden;
+}
+#tbPitch .fz-player.slot-card {
+  position: absolute; min-width: 0; width: 18%; max-width: 82px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  height: auto; margin: 0; bottom: auto; right: auto; flex: none;
+  padding: 3px 0; border: 1px solid transparent; background: transparent;
+  transform: translate(-50%, -50%); box-sizing: border-box;
+}
+#tbPitch .fz-player.slot-card:is(:hover, :focus-visible, .selected) { transform: translate(-50%, -50%); z-index: 20; }
+#tbPitch .fz-player-photo-wrap { width: clamp(26px, 10cqw, 46px); height: clamp(26px, 10cqw, 46px); }
+#tbPitch .fz-player-name { width: 100%; max-width: 100%; font-size: clamp(9px, 2.3cqw, 11px); padding: 2px; box-sizing: border-box; }
+#tbPitch .fz-player-pos { font-size: 9px; line-height: 1.2; }
+#tbPitch .fz-player-rating { font-size: 10px; min-width: 20px; height: 15px; }
+#tbPitch .fz-player.selected { background: rgba(63,185,80,.18); }
+#tbPitch .fz-player.swap-target { background: rgba(88,166,255,.16); }
+#tbBenchGrid .slot-card { min-width: 0; max-width: 100%; }
+#tbBenchGrid .slot-card { position: relative; }
+#tbBenchGrid .slot-card > span { min-width: 0; overflow-wrap: anywhere; }
+.tb-layout > *, .league-layout > *, .draft-layout > * { min-width: 0; }
+.league-standings { overflow-x: auto; }
+.team-mini-name, .fixture-row > span, .match-team { overflow-wrap: anywhere; min-width: 0; }
+.manager-peer-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 1rem; }
+.manager-peer-controls[hidden] { display: none; }
+.room-choice-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; width:100%; }
+.room-choice-row .choice-btn { min-width:0; }
+.manager-join-panel { display:flex; flex-wrap:wrap; align-items:center; gap:10px; width:100%; padding:12px; background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:var(--radius-md); }
+.manager-join-panel input { flex:1 1 120px; }
+.tb-waiting { margin:16px auto 0; max-width:760px; padding:12px 16px; text-align:center; color:var(--accent-green-light); background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:var(--radius-md); }
+.tactic-choice { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.tactic-choice .choice-btn { min-width:0; padding:10px 6px; }
+.manager-peer-controls input { min-width: 0; width: 130px; padding: 10px; color: var(--text-primary); background: var(--bg-input); border: 1px solid var(--border-color); border-radius: 6px; text-transform: uppercase; }
+#managerPeerStatus { flex-basis: 100%; overflow-wrap: anywhere; }
+.manager-owner-note { margin-top: 10px; color: var(--text-secondary); font-size: .8rem; line-height: 1.5; }
+.choice-btn:disabled { opacity: .45; cursor: not-allowed; }
+@media (max-width: 560px) {
+  .draft-main { padding: 12px; }
+  .setup-card, .tb-squad-panel, .tb-config-panel, .league-standings, .league-fixtures { padding: 14px; }
+  .match-header { gap: 8px; }
+  .match-team { flex: 1; font-size: 1rem; }
+  .match-score { flex: none; padding: 8px; font-size: 1.5rem; }
+  .draft-toast-host { max-width: calc(100vw - 24px); width: max-content; }
+  .room-choice-row { grid-template-columns:1fr; }
+  .tactic-choice { grid-template-columns:1fr; }
+}
+
+.tb-section { margin-bottom: 1.5rem; }
+.tb-input {
+  width: 100%; background: var(--bg-input); border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm); padding: 0.65rem 0.9rem; color: var(--text-primary);
+}
+.tb-kit-row { display: flex; gap: 1.5rem; align-items: center; }
+.tb-kit-row label { font-size: 0.8rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 4px; }
+.tb-kit-preview {
+  margin-top: 0.75rem; height: 44px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+.tb-manager-candidates { display: flex; flex-direction: column; gap: 0.6rem; }
+.manager-card {
+  background: var(--bg-hover); border: 2px solid var(--border-color);
+  border-radius: var(--radius-md); padding: 0.75rem 1rem;
+  cursor: pointer; transition: border-color var(--transition);
+}
+.manager-card:hover { border-color: var(--accent-blue); }
+.manager-card.selected { border-color: var(--accent-green); background: var(--accent-green-glow); }
+.manager-card.locked { cursor:default; opacity:.72; }
+.manager-card-name { font-weight: 700; font-size: 0.92rem; }
+.manager-card-phil { color: var(--accent-gold); font-size: 0.76rem; font-weight: 700; }
+.manager-card-desc { color: var(--text-muted); font-size: 0.75rem; margin-top: 4px; line-height: 1.4; }
+
+/* ── LİG EKRANI ───────────────────────────────── */
+.league-layout { display: grid; grid-template-columns: 1fr 380px; gap: 1.5rem; }
+@media (max-width: 900px) { .league-layout { grid-template-columns: 1fr; } }
+.league-standings, .league-fixtures {
+  background: var(--bg-card); border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg); padding: 1.5rem;
+}
+.league-standings h2, .league-fixtures h2 { font-size: 1.1rem; margin-bottom: 1rem; }
+.standings-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.standings-table th, .standings-table td { padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--border-color); }
+.standings-table th { color: var(--text-muted); font-weight: 600; font-size: 0.72rem; text-transform: uppercase; }
+.standings-table td:nth-child(2) { text-align: left; font-weight: 700; }
+.standings-table tr:first-child td { color: var(--accent-gold); }
+
+.fixtures-list { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; max-height: 320px; overflow-y: auto; }
+.fixture-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.6rem 0.9rem; border-radius: var(--radius-sm);
+  background: var(--bg-hover); font-size: 0.85rem;
+}
+.fixture-row.played { opacity: 0.6; }
+.fixture-row .fixture-score { font-weight: 800; color: var(--accent-gold); }
+
+/* ── MAÇ EKRANI ───────────────────────────────── */
+.match-header {
+  display: flex; align-items: center; justify-content: center; gap: 2rem;
+  margin-bottom: 0.5rem;
+}
+.match-team { font-size: 1.3rem; font-weight: 800; }
+.match-score {
+  font-size: 2.2rem; font-weight: 900; color: var(--accent-gold);
+  background: var(--bg-card); padding: 0.4rem 1.5rem; border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+.match-minute { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem; }
+.match-commentary {
+  max-width: 700px; margin: 0 auto; background: var(--bg-card);
+  border: 1px solid var(--border-color); border-radius: var(--radius-lg);
+  padding: 1.5rem; height: 420px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem;
+}
+.commentary-line { padding: 6px 10px; border-radius: var(--radius-sm); background: var(--bg-hover); }
+.commentary-line.goal { background: var(--accent-green-glow); color: var(--accent-green-light); font-weight: 700; }
+.commentary-line.card { background: rgba(240,180,41,0.1); }
+.commentary-line.half, .commentary-line.end, .commentary-line.start { background: var(--bg-secondary); text-align: center; font-weight: 700; }
+.match-actions { display: flex; gap: 1rem; max-width: 700px; margin: 1rem auto 0; }
+.match-actions button { flex: 1; }
+
+/* ── ŞAMPİYON EKRANI ──────────────────────────── */
+.champion-card {
+  max-width: 480px; margin: 3rem auto; text-align: center;
+  background: var(--bg-card); border: 1px solid var(--accent-gold);
+  border-radius: var(--radius-lg); padding: 3rem 2rem;
+  box-shadow: 0 0 40px var(--accent-gold-glow);
+}
+.champion-trophy { font-size: 4rem; margin-bottom: 1rem; }
+.champion-card h2 { color: var(--text-secondary); font-weight: 600; }
+.champion-name { font-size: 2rem; font-weight: 900; color: var(--accent-gold); margin: 0.5rem 0 1.5rem; }
+.champion-stats { color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.9rem; }
+.champion-card .btn-secondary, .champion-card .btn-primary { margin-top: 0.75rem; width: 100%; justify-content: center; }

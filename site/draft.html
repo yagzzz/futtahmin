@@ -1,0 +1,325 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <script src="js/seo.js?v=3" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/draft.css?v=2">
+<title>Menajer Ligi – Kadro Kur, Ligde Yarış | Fut Tahmin</title>
+<meta name="description" content="Açık artırmayla futbol kadrosu kur. Takım sayısını, bütçeyi ve kadro kurallarını belirle; taktiklerini lig simülasyonunda dene.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#142620">
+<link rel="canonical" href="https://futtahmin.com/draft.html">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Menajer Ligi – Kadro Kur, Ligde Yarış | Fut Tahmin">
+<meta property="og:description" content="Açık artırmayla futbol kadrosu kur. Takım sayısını, bütçeyi ve kadro kurallarını belirle; taktiklerini lig simülasyonunda dene.">
+<meta property="og:url" content="https://futtahmin.com/draft.html">
+<meta property="og:image" content="https://futtahmin.com/favicon.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Menajer Ligi – Kadro Kur, Ligde Yarış | Fut Tahmin","description":"Açık artırmayla futbol kadrosu kur. Takım sayısını, bütçeyi ve kadro kurallarını belirle; taktiklerini lig simülasyonunda dene.","url":"https://futtahmin.com/draft.html","inLanguage":"tr-TR"}</script>
+<link rel="stylesheet" href="css/ui.css?v=20260910.1">
+<meta name="twitter:image" content="https://futtahmin.com/favicon.png"></head>
+<body><a class="skip-link" href="#main">İçeriğe geç</a>
+
+<!-- ────────────────────── NAV ─────────────────────── -->
+<nav class="main-nav game-nav" aria-label="Ana menü">
+  <a class="nav-logo" href="index.html"><b class="club-mark">FT</b><span>Fut Tahmin</span></a>
+  <div class="nav-links"><a href="index.html#oyunlar">Oyunlar</a><a href="index.html#rehberler">Rehberler</a><a href="index.html#leaderboard">Sıralama</a><a href="account.html">Hesabım</a></div>
+  <div class="game-nav-right">
+    <div data-fz-auth style="margin-right:10px;"></div>
+    <div class="room-badge" id="roomBadge" style="display:none;">
+      <i class="fas fa-door-open"></i> <span id="roomIdText">—</span>
+    </div>
+    <button class="btn-secondary btn-sm" id="newRoomBtn" type="button"><i class="fas fa-rotate" aria-hidden="true"></i> Ayrıl / Yeni Lig</button>
+  </div>
+</nav>
+
+<main id="main" class="draft-main">
+
+  <!-- ═══════════════════ ODA SEÇİMİ ═══════════════════ -->
+  <section id="screenRoomChoice" class="draft-screen">
+    <div class="manager-room-hero">
+      <div class="manager-room-icon">👔</div>
+      <h1>Menajer Ligi: kadronu kur</h1>
+      <p>Arkadaşınla aynı ligde yarışmak için oda kur veya sana gönderilen koda katıl.</p>
+    </div>
+    <div class="manager-room-choice-grid">
+      <article class="manager-room-choice-card">
+        <div class="manager-room-choice-icon"><i class="fas fa-users"></i></div>
+        <h2>Tek Cihaz</h2>
+        <p>Aynı cihazda iki veya daha fazla takımı sırayla yönet.</p>
+        <button type="button" id="managerHotseatBtn" class="btn-secondary"><i class="fas fa-users"></i> Tek Cihazda Başlat</button>
+      </article>
+      <article class="manager-room-choice-card">
+        <div class="manager-room-choice-icon"><i class="fas fa-plus"></i></div>
+        <h2>Oda Kur</h2>
+        <p>Lig ayarlarını belirle, oda kodunu arkadaşlarınla paylaş.</p>
+        <button type="button" id="managerHostBtn" class="btn-primary"><i class="fas fa-plus"></i> Oda Kur</button>
+      </article>
+      <article class="manager-room-choice-card">
+        <div class="manager-room-choice-icon"><i class="fas fa-right-to-bracket"></i></div>
+        <h2>Odaya Katıl</h2>
+        <p>Arkadaşının oluşturduğu oda kodunu gir.</p>
+        <div class="manager-join-input-row" id="managerJoinPanel">
+          <input id="managerJoinCode" maxlength="8" autocomplete="off" placeholder="ÖRN: ABC234" aria-label="Oda kodu">
+          <button type="button" id="managerJoinConfirmBtn" class="btn-secondary"><i class="fas fa-arrow-right"></i> Katıl</button>
+        </div>
+      </article>
+    </div>
+    <p class="manager-peer-status" id="managerPeerStatus" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- ═══════════════════ SETUP EKRANI ═══════════════════ -->
+  <section id="screenSetup" class="draft-screen" style="display:none;">
+    <div class="setup-card">
+      <p class="eyebrow">MENAJER LİGİ / KURULUM MASASI</p><h2 class="setup-title">Ligini kur.</h2>
+      <p class="setup-subtitle">Önce oyun kuralları. Sonra takımın, transferlerin ve ilk maçın.</p>
+
+      <div class="setup-group">
+        <label class="setup-label">Cihaz Modu</label>
+        <div class="choice-row" id="deviceModeChoice">
+          <button class="choice-btn" data-value="hotseat"><span>Tek Cihaz</span><small>Takımları sırayla yönet</small></button>
+          <button class="choice-btn active" data-value="online"><span>Çevrim İçi Oda</span><small>Her menajer kendi cihazında</small></button>
+        </div>
+      </div>
+
+      <div class="setup-group">
+        <label class="setup-label">Takım Sayısı <small>(en az 2 takım gerekir; tek başınaysan birden fazla takımı sırayla sen yönetebilirsin)</small></label>
+        <div class="choice-row" id="teamCountChoice">
+          <button class="choice-btn" data-value="2">2 Takım</button>
+          <button class="choice-btn active" data-value="3">3 Takım</button>
+          <button class="choice-btn" data-value="4">4 Takım</button>
+          <button class="choice-btn" data-value="5">5 Takım</button>
+          <button class="choice-btn" data-value="6">6 Takım</button>
+        </div>
+      </div>
+
+      <div class="setup-group">
+        <label class="setup-label">Kadro Modu</label>
+        <div class="choice-row" id="squadModeChoice">
+          <button class="choice-btn active" data-value="kucuk">
+            <span>Küçük Kadro</span>
+            <small>1 Kaleci + 4 Orta Saha + 1 Santrafor · $50 bütçe</small>
+          </button>
+          <button class="choice-btn" data-value="buyuk">
+            <span>Büyük Kadro</span>
+            <small>4-2-3-1 Kanatlı 11 kişi · $100 bütçe</small>
+          </button>
+          <button class="choice-btn" data-value="442"><span>4-4-2</span><small>11 kişi · $100 bütçe</small></button>
+          <button class="choice-btn" data-value="433"><span>4-3-3</span><small>11 kişi · $100 bütçe</small></button>
+          <button class="choice-btn" data-value="352"><span>3-5-2</span><small>11 kişi · $100 bütçe</small></button>
+          <button class="choice-btn" data-value="343"><span>3-4-3</span><small>11 kişi · $100 bütçe</small></button>
+          <button class="choice-btn" data-value="532"><span>5-3-2</span><small>11 kişi · $100 bütçe</small></button>
+          </div>
+          </div>
+
+      <div class="setup-group">
+        <label class="setup-label">Yedek Kulübesi Boyutu</label>
+        <div class="choice-row" id="benchSizeChoice">
+          <!-- JS ile dolduruluyor (moda göre seçenekler değişir) -->
+        </div>
+      </div>
+
+      <div class="setup-group">
+        <label class="setup-label">Bütçe</label>
+        <div class="choice-row" id="budgetChoice">
+          <!-- JS ile dolduruluyor -->
+        </div>
+      </div>
+
+      <div class="setup-group">
+        <label class="setup-label">Simülasyon Hızı <small>Oda sahibi başlatır; tüm cihazlarda aynı maç akışı oynar.</small></label>
+        <div class="choice-row" id="simulationSpeedChoice">
+          <button class="choice-btn" data-value="300"><span>Hızlı</span><small>Olay başına 0,3 sn</small></button>
+          <button class="choice-btn active" data-value="650"><span>Normal</span><small>Olay başına 0,65 sn</small></button>
+          <button class="choice-btn" data-value="1000"><span>Yavaş</span><small>Olay başına 1 sn</small></button>
+        </div>
+      </div>
+
+      <div class="setup-group" id="teamNamesGroup">
+        <label class="setup-label">Katılımcı İsimleri</label>
+        <div id="teamNameInputs" class="team-name-inputs"></div>
+      </div>
+
+      <div class="online-note">
+        <i class="fas fa-triangle-exclamation"></i>
+        Oda sahibi 2–6 menajer seçer; katılımcılar oda koduyla bağlanır. Herkes sadece kendi ilk 11’ini düzenler.
+      </div>
+
+      <button class="btn-primary btn-lg" id="startDraftBtn">
+        <i class="fas fa-gavel"></i> Müzayedeyi Başlat
+      </button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ AÇIK ARTIRMA EKRANI ═══════════════════ -->
+  <section id="screenDraft" class="draft-screen" style="display:none;">
+    <div class="draft-layout">
+
+      <!-- SOL: Takımlar özet paneli -->
+      <aside class="teams-sidebar" id="teamsSidebar"></aside>
+
+      <!-- ORTA: Müzayede kartı -->
+      <div class="auction-center">
+        <div class="auction-progress" id="auctionProgress"></div>
+
+        <div class="auction-card" id="auctionCard">
+          <div class="auction-card-photo-wrap">
+            <img id="auctionPlayerPhoto" class="auction-player-photo" alt="Müzayededeki futbolcu" width="180" height="180" decoding="async" referrerpolicy="no-referrer">
+            <div id="auctionPlayerSilhouette" class="auction-player-silhouette" style="display:none;">🕵️</div>
+          </div>
+          <div class="auction-player-name" id="auctionPlayerName">—</div>
+          <div class="auction-player-meta" id="auctionPlayerMeta">—</div>
+
+          <div class="auction-price-wrap">
+            <span class="auction-price-label">Güncel Fiyat</span>
+            <span class="auction-price-value" id="auctionPrice">$1</span>
+          </div>
+
+          <div class="auction-timer-wrap">
+            <div class="auction-timer-bar"><div class="auction-timer-fill" id="auctionTimerFill"></div></div>
+            <span class="auction-timer-text" id="auctionTimerText">12s</span>
+          </div>
+
+          <div class="auction-turn-banner" id="auctionTurnBanner">Sıra: —</div>
+
+          <div class="auction-actions">
+            <button class="btn-raise" id="btnRaise"><i class="fas fa-arrow-up"></i> Artır (+$1)</button>
+            <button class="btn-pass" id="btnPass"><i class="fas fa-hand"></i> Pas Geç</button>
+          </div>
+
+          <div class="auction-bidders" id="auctionBidders"></div>
+        </div>
+
+        <div class="auction-log" id="auctionLog"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════ TAKIM KURMA EKRANI ═══════════════════ -->
+  <section id="screenTeamBuilder" class="draft-screen" style="display:none;">
+    <div class="tb-header">
+      <h2><i class="fas fa-clipboard-list"></i> Takımını Kur</h2>
+      <p id="tbActiveTeamLabel">—</p>
+    </div>
+    <div class="tb-layout">
+      <div class="tb-squad-panel">
+        <h3>Kadro</h3>
+        <div class="tb-swap-hint">
+          <i class="fas fa-arrow-right-arrow-left"></i>
+          <span>Yer değiştirmek için bir oyuncuya, sonra değişeceği oyuncuya tıkla. Mavi çerçeveliler uygun hedeflerdir.</span>
+        </div>
+        <div class="tb-formation-grid" id="tbFormationGrid"></div>
+        <h3>Yedek Kulübesi</h3>
+        <div class="tb-bench-grid" id="tbBenchGrid"></div>
+      </div>
+      <div class="tb-config-panel">
+        <div class="tb-section">
+          <h3>Takım Adı</h3>
+          <input type="text" id="tbTeamNameInput" class="tb-input" placeholder="Takım adı" aria-label="Takım adı">
+        </div>
+        <div class="tb-section">
+          <h3>Forma Renkleri</h3>
+          <div class="tb-kit-row">
+            <label>Ana Renk <input type="color" id="tbKitPrimary" value="#3fb950"></label>
+            <label>İkinci Renk <input type="color" id="tbKitSecondary" value="#161b22"></label>
+          </div>
+          <div class="tb-kit-preview" id="tbKitPreview"></div>
+        </div>
+        <div class="tb-section">
+          <h3>Teknik Direktör</h3>
+          <div class="tb-manager-candidates" id="tbManagerCandidates"></div>
+        </div>
+        <div class="tb-section">
+          <h3>Oyun Planı</h3>
+          <div class="tactic-choice" id="tbTacticChoice">
+            <button type="button" class="choice-btn" data-value="defense"><span>Temkinli</span><small>Defans önceliği</small></button>
+            <button type="button" class="choice-btn active" data-value="balanced"><span>Dengeli</span><small>Her alanda denge</small></button>
+            <button type="button" class="choice-btn" data-value="attack"><span>Hücum</span><small>Riskli baskı</small></button>
+          </div>
+        </div>
+        <button class="btn-primary btn-lg" id="tbReadyBtn"><i class="fas fa-check"></i> Takımı Onayla</button>
+      </div>
+    </div>
+    <div id="tbWaiting" class="tb-waiting" hidden role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- ═══════════════════ LİG EKRANI ═══════════════════ -->
+  <section id="screenLeague" class="draft-screen" style="display:none;">
+    <div class="league-layout">
+      <div class="league-standings">
+        <h2><i class="fas fa-table"></i> Puan Durumu</h2>
+        <table class="standings-table">
+          <thead>
+            <tr><th>#</th><th>Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>A</th><th>Y</th><th>AV</th><th>P</th></tr>
+          </thead>
+          <tbody id="standingsBody"></tbody>
+        </table>
+      </div>
+      <div class="league-fixtures">
+        <h2><i class="fas fa-calendar"></i> Fikstür</h2>
+        <div id="fixturesList" class="fixtures-list"></div>
+        <button class="btn-secondary btn-lg" id="prepareRematchBtn" style="display:none;"><i class="fas fa-people-arrows"></i> Rövanş Öncesi Kadroları Düzenle</button>
+        <button class="btn-primary btn-lg" id="playNextMatchBtn"><i class="fas fa-play"></i> Sıradaki Maçı Oynat</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ MAÇ EKRANI ═══════════════════ -->
+  <section id="screenMatch" class="draft-screen" style="display:none;">
+    <div class="match-header">
+      <div class="match-team home" id="matchHomeName">—</div>
+      <div class="match-score" id="matchScore">0 - 0</div>
+      <div class="match-team away" id="matchAwayName">—</div>
+    </div>
+    <div class="match-minute" id="matchMinute">0'</div>
+    <div class="match-commentary" id="matchCommentary"></div>
+    <div class="match-actions">
+      <button class="btn-secondary" id="matchSkipBtn"><i class="fas fa-forward"></i> Hızlandır / Bitir</button>
+      <button class="btn-primary btn-lg" id="matchContinueBtn" style="display:none;"><i class="fas fa-arrow-right"></i> Lige Dön</button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ ŞAMPİYON EKRANI ═══════════════════ -->
+  <section id="screenChampion" class="draft-screen" style="display:none;">
+    <div class="champion-card">
+      <div class="champion-trophy">🏆</div>
+      <h2>Şampiyon</h2>
+      <div class="champion-name" id="championName">—</div>
+      <div class="champion-stats" id="championStats"></div>
+      <a href="index.html" class="btn-secondary">Ana Sayfa</a>
+      <button class="btn-primary" id="championNewRoomBtn">Yeni Lig Kur</button>
+    </div>
+  </section>
+
+  <section class="game-editorial" aria-labelledby="draft-guide">
+    <p class="eyebrow">MENAJERİN NOT DEFTERİ</p><h2 id="draft-guide">Açık artırmadan lig fikstürüne</h2>
+    <p>Menajer Liginde önce takım sayısını, kadro boyutunu ve oyun bütçesini seçersin. Müzayedede teklifler vererek futbolcu alır, ardından kadronu ve teknik direktörünü belirleyip lig simülasyonuna geçersin. En az iki takım gerekir; tek başına birkaç takımı sırayla yöneterek de kararlarını deneyebilirsin.</p>
+    <p>Her teklifte yalnızca futbolcunun adına değil, doldurman gereken mevkilerle kalan bütçene bak. İlk transferi çok pahalı yapmak, kaleci veya yedekler için hareket alanını daraltır. Oyun bütçesi gerçek para değildir; simülasyon sonucu da gerçek maç tahmini sayılmaz.</p>
+    <a href="menajer-ligi-rehberi.html">Bütçe, draft ve kadro kurma rehberini oku →</a>
+    <noscript><p>Menajer Ligi JavaScript ve çalışan oyun sunucusu gerektirir. Rehber JavaScript olmadan okunabilir.</p></noscript>
+  </section>
+</main>
+
+<!-- ─────────────────── SCRIPTS ───────────────────── -->
+
+
+
+
+
+
+
+
+
+
+
+
+<footer class="club-footer"><div class="footer-top"><div><a class="footer-wordmark" href="index.html">FUT TAHMİN<span>FUTBOL BİLGİ KULÜBÜ</span></a><p>Tribünde konuştuğun futbol,<br>burada oyuna dönüşür.</p></div><nav aria-label="Altbilgi oyunlar"><h2>OYUN SALONU</h2><a href="tahmin.html">Oyuncu Tahmini</a><a href="duello.html">Düello</a><a href="draft.html">Menajer Ligi</a></nav><nav aria-label="Altbilgi bilgi"><h2>KULÜP NOTLARI</h2><a href="index.html#rehberler">Oyun rehberleri</a><a href="account.html">Hesabım</a><a href="privacy.html">Gizlilik ve veriler</a><a href="terms.html">Kullanım koşulları</a><a href="contact.html">İletişim</a></nav></div><div class="footer-bottom"><p>Bağımsız futbol oyunları. Kulüp veya liglerle resmî bağlantı yoktur.</p><p>Veriler oyun amaçlıdır; güncel veya kesin olmayabilir.</p></div></footer>
+<script src="js/server-store.js?v=20260910.1"></script>
+<script src="js/bootstrap.js?v=20260910.1" data-scripts='["js/accounts.js?v=5", "js/players.js?v=10", "js/player-meta.js?v=10", "js/live-data.js?v=9", "js/managers.js?v=1", "js/formations.js?v=2", "js/draft-state.js?v=1", "js/match-engine.js?v=1", "js/league.js?v=1", "js/auction.js?v=1", "js/peer-room.js?v=3", "js/draft-ui.js?v=5"]'></script></body>
+</html>

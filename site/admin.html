@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="same-origin">
+  <title>Yönetim Paneli – Fut Tahmin</title>
+  <link rel="icon" href="favicon.png"><link rel="stylesheet" href="css/style.css?v=20260910.1"><link rel="stylesheet" href="css/admin.css?v=20260911.4">
+  <style>
+    [hidden]{display:none!important} .admin-main{min-width:0} .gate-card input{width:100%;margin:8px 0;padding:12px;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-color);border-radius:8px}
+    .admin-status{padding:12px;min-height:44px;overflow-wrap:anywhere} .admin-status.error{color:#ff9f99} .admin-status.success{color:#71e69b}
+    .field-stack{display:grid;gap:14px}.field-stack label{display:grid;gap:6px}.field-stack input,.field-stack textarea,.field-stack select{width:100%;padding:10px;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-color);border-radius:8px}
+    .field-stack input[type=checkbox]{width:auto;justify-self:start}.field-stack button{justify-self:start}.admin-table a{color:#8ce1b2}.table-wrap{overflow:auto}
+    .admin-main h2{margin-bottom:16px}.panel p{margin:10px 0;line-height:1.6}.btn-pri:disabled{opacity:.5}.admin-nav a{padding:14px;color:inherit}
+    @media(max-width:700px){.admin-shell{display:block}.admin-side{position:static;width:100%;height:auto}.admin-main{margin-left:0;padding:16px}.admin-nav{display:flex;flex-wrap:wrap}.admin-side .anav{width:auto}.gate-card{max-width:100%}}
+  </style>
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#adminMain">İçeriğe geç</a>
+  <nav class="main-nav admin-topbar" aria-label="Yönetim menüsü"><a class="nav-logo" href="index.html"><b class="club-mark">FT</b><span>Fut Tahmin</span></a><div class="admin-topbar-actions"><a href="index.html">Siteyi aç</a></div></nav>
+  <section class="admin-gate" id="adminGate">
+    <form class="gate-card" id="gateForm">
+      <h1>Yönetim Paneli</h1><p>Yalnızca sunucuda yönetici rolü verilmiş hesaplar erişebilir.</p>
+      <label for="gateUsername">Kullanıcı adı</label><input id="gateUsername" autocomplete="username" maxlength="20" required>
+      <label for="gatePassword">Parola</label><input type="password" id="gatePassword" autocomplete="current-password" maxlength="128" required>
+      <button class="btn-pri" id="gateSubmit" type="submit">Giriş Yap</button>
+      <p id="gateError" role="status" aria-live="polite"></p>
+      <p>Bu cihazda geçerli bir yönetici oturumu varsa panel otomatik açılır. Varsayılan parola veya herkese açık kurulum yoktur.</p>
+      <a href="index.html">Ana sayfaya dön</a>
+    </form>
+  </section>
+  <div class="admin-shell" id="adminShell" hidden>
+    <aside class="admin-side">
+      <div class="admin-brand">Fut Tahmin · Yönetim</div>
+      <nav class="admin-nav" aria-label="Yönetim bölümleri">
+        <button class="anav active" data-tab="site">Site</button><button class="anav" data-tab="seo">SEO</button>
+        <button class="anav" data-tab="ads">Reklamlar</button><button class="anav" data-tab="users">Kullanıcılar</button><button class="anav" data-tab="ip-bans">IP yasakları</button><button class="anav" data-tab="feedback">Geri bildirim</button>
+        <a href="index.html">Siteyi aç</a>
+      </nav><button class="admin-logout" id="btnLogout">Çıkış Yap</button>
+    </aside>
+    <main class="admin-main" id="adminMain">
+      <p id="adminStatus" class="admin-status" role="status" aria-live="polite"></p>
+      <section class="atab active" id="tab-site">
+        <h2>Site ayarları ve duyuru</h2><form id="siteForm" class="panel field-stack">
+          <p>Kaydettiğin ana sayfa başlığı ve açıklaması ham HTML, Open Graph ve yapılandırılmış veriye yayımlanır. Duyuruyu her dil için ayrı yaz; boş bırakıp kaldırdığında ziyaretçilere gösterilmez.</p>
+          <label>Ana sayfa başlığı<input id="siteTitle" maxlength="120" required></label>
+          <label>Ana sayfa açıklaması<textarea id="siteDescription" maxlength="300" rows="3" required></textarea></label>
+          <label>Duyuru dili<select id="announcementLocale"><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option></select></label>
+          <label>Site duyurusu<textarea id="siteAnnouncement" maxlength="300" rows="3" placeholder="Bu dil için görünür duyuru"></textarea></label>
+          <div class="btn-row"><button type="submit" class="btn-pri">Site Ayarlarını Kaydet ve Yayınla</button><button type="button" class="btn-sec" id="clearAnnouncement">Bu Dilin Duyurusunu Kaldır</button></div>
+        </form>
+      </section>
+      <section class="atab" id="tab-seo">
+        <h2>Teknik SEO ve sosyal paylaşım</h2><form id="seoForm" class="panel field-stack">
+          <p>Bu alanlar kaydedildiğinde sayfanın gerçek HTML meta etiketleri, canonical URL’i, Open Graph/Twitter kartları, JSON-LD ve sitemap’i güncellenir. Arama motoru sıralaması garanti edilemez; doğru ve özgün içerik gerekir.</p>
+          <h3>Site geneli</h3>
+          <label>Site adı<input id="seoSiteName" maxlength="80"></label>
+          <label>Temel HTTPS URL<input id="seoBaseUrl" type="url" maxlength="2048" placeholder="https://futtahmin.com"></label>
+          <label>Varsayılan sosyal görsel URL’i<input id="seoDefaultImage" type="url" maxlength="2048" placeholder="https://futtahmin.com/og-default.jpg"></label>
+          <label>Google doğrulama kodu<input id="seoGoogleVerification" maxlength="256" placeholder="Google Search Console doğrulama değeri"></label>
+          <label>Arama motorları indexleyebilsin<input id="seoAllowIndex" type="checkbox"></label>
+          <h3>Sayfa bazlı</h3>
+          <label>Sayfa<select id="seoPage"></select></label>
+          <label>Başlık<input id="seoTitle" maxlength="120"></label>
+          <label>Açıklama<textarea id="seoDescription" maxlength="300" rows="3"></textarea></label>
+          <label>Canonical (HTTPS)<input id="seoCanonical" type="url" placeholder="https://futtahmin.com/" maxlength="2048"></label>
+          <label>Sosyal görsel URL’i<input id="seoImage" type="url" placeholder="Sayfaya özel sosyal görsel (isteğe bağlı)" maxlength="2048"></label>
+          <label>Yapılandırılmış veri türü<select id="seoType"><option value="website">Website</option><option value="article">Article</option></select></label>
+          <label>Bu sayfayı arama sonuçlarından gizle<input id="seoNoindex" type="checkbox"></label>
+          <button type="submit" class="btn-pri">SEO Ayarlarını Kaydet ve Yayınla</button>
+        </form>
+      </section>
+      <section class="atab" id="tab-ads">
+        <h2>Google AdSense</h2><form id="adsForm" class="panel field-stack">
+          <p>Reklam görsellerini veya bağlantılarını elle girmezsin. AdSense hesabından aldığın yayıncı kimliğini ve reklam birimi slot numaralarını yaz; Google uygun reklamı yerleştirir. Ana sayfa, rehberler ve yasal sayfalarda reklam gösterilmez. Standart AdSense display reklamı video reklam garantisi vermez.</p>
+          <p><a href="https://www.google.com/adsense/" target="_blank" rel="noopener noreferrer">Google AdSense’e git →</a></p>
+          <label>AdSense’i etkinleştir<input id="adsEnabled" type="checkbox"></label>
+          <label>Yayıncı kimliği<input id="adsensePublisherId" autocomplete="off" inputmode="numeric" maxlength="23" placeholder=""></label>
+          <label>Oyun · sol reklam slotu<input id="adsenseGameLeftSlot" inputmode="numeric" maxlength="20" placeholder="Örn: 1234567890"></label>
+          <label>Oyun · sağ reklam slotu<input id="adsenseGameRightSlot" inputmode="numeric" maxlength="20" placeholder="Örn: 1234567890"></label>
+          <label>Oyun · orta reklam slotu<input id="adsenseGameMiddleSlot" inputmode="numeric" maxlength="20" placeholder="Örn: 1234567890"></label>
+          <label>Oyun · sayfa sonu reklam slotu<input id="adsenseGameEndSlot" inputmode="numeric" maxlength="20" placeholder="Örn: 1234567890"></label>
+          <label>Profil · sayfa sonu reklam slotu<input id="adsenseProfileEndSlot" inputmode="numeric" maxlength="20" placeholder="Örn: 1234567890"></label>
+          <p>Slot numarası yazılan alanları etkinleştir. Reklam betiği, kullanıcı Google reklam içeriğine izin verene kadar yüklenmez.</p>
+          <label>Sol reklamı etkinleştir<input id="adsenseGameLeftEnabled" type="checkbox"></label>
+          <label>Sağ reklamı etkinleştir<input id="adsenseGameRightEnabled" type="checkbox"></label>
+          <label>Orta reklamı etkinleştir<input id="adsenseGameMiddleEnabled" type="checkbox"></label>
+          <label>Sayfa sonu reklamını etkinleştir<input id="adsenseGameEndEnabled" type="checkbox"></label>
+          <label>Profil sonu reklamını etkinleştir<input id="adsenseProfileEndEnabled" type="checkbox"></label>
+          <button type="submit" class="btn-pri">AdSense Ayarlarını Kaydet</button>
+        </form>
+      </section>
+      <section class="atab" id="tab-users">
+        <h2>Kayıtlı kullanıcılar</h2><div class="panel">
+          <p id="userSummary"></p><p>Devre dışı hesap giriş yapamaz; sıralamadan gizlenir. Yeniden etkinleştirme verileri korur. “Hesabı Kapat” hesabı, oyun kayıtlarını ve özel durumu kalıcı olarak siler. Yönetici hesapları bu panelden değiştirilemez.</p>
+          <label>Kullanıcı ara <input id="userSearch" type="search"></label> <button class="btn-sec" id="usersRefresh">Sunucudan Yenile</button>
+          <div class="table-wrap"><table class="admin-table"><thead><tr><th>Kullanıcı</th><th>Rol</th><th>Puan</th><th>Galibiyet</th><th>Durum</th><th>İşlem</th></tr></thead><tbody id="usersBody"></tbody></table></div>
+        </div>
+      </section>
+      <section class="atab" id="tab-ip-bans">
+        <h2>IP yasakları</h2><div class="panel field-stack">
+          <p>Bu araç yalnız kötüye kullanımı engellemek içindir. IP adresleri veritabanında ham halde değil, geri döndürülemez özet olarak tutulur; listede yalnız maskelenmiş hâli görünür. Reverse proxy kullanıyorsan üretimde <code>FUTTAHMIN_TRUST_PROXY=1</code> ayarlanmalıdır.</p>
+          <form id="ipBanForm" class="admin-inline-form"><label>IP adresi<input id="ipBanAddress" inputmode="url" autocomplete="off" placeholder="203.0.113.25 veya 2001:db8::1" required></label><label>Gerekçe<input id="ipBanReason" maxlength="240" placeholder="Örn. otomatik spam" required></label><button class="btn-pri" type="submit">IP’yi yasakla</button></form>
+          <p id="ipBanStatus" class="admin-status" role="status" aria-live="polite"></p><div id="ipBanList" class="admin-ban-list"></div>
+        </div>
+      </section>
+      <section class="atab" id="tab-feedback">
+        <h2>Geri bildirim kuyruğu</h2><div class="panel">
+          <p>Metin düz yazı olarak gösterilir; ekler yalnız yetkili API üzerinden açılır.</p>
+          <button class="btn-sec" id="feedbackRefresh">Sunucudan Yenile</button>
+          <div class="table-wrap"><table class="admin-table"><thead><tr><th>Tarih</th><th>Sayfa / kategori</th><th>Açıklama</th><th>Ek</th><th>Durum</th></tr></thead><tbody id="feedbackBody"></tbody></table></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="js/locale.js?v=20260911.2" defer></script><script src="js/server-store.js?v=20260910.1" defer></script><script src="js/accounts.js?v=5" defer></script>
+  <script src="js/admin-auth.js?v=2" defer></script><script src="js/admin.js?v=20260911.4" defer></script>
+</body></html>

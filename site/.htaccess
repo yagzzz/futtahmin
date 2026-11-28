@@ -1,0 +1,190 @@
+# =============================================================
+# FutbolZone — Apache Yapılandırması
+# =============================================================
+# UYARI: Bu dosya SADECE Apache (veya LiteSpeed) sunucularda çalışır.
+#        Sunucu Nginx ise hiçbir etkisi olmaz.
+#
+# Tüm direktifler <IfModule> ile korumalıdır; ilgili modül yoksa
+# satırlar yok sayılır ve site 500 hatası vermez.
+#
+# Sunucu tipini test etmek için: /__htaccess_probe adresine git.
+#   302 yönlendirme  → Apache aktif, bu dosya çalışıyor
+#   404 hatası       → Apache yok (Nginx) veya AllowOverride kapalı
+# =============================================================
+
+
+# ── 0. YAPILANDIRMA SONDASI ─────────────────────────────────
+# (Doğrulama sonrası bu bloğu silebilirsiniz)
+<IfModule mod_alias.c>
+  RedirectMatch 302 ^/__htaccess_probe$ /index.html
+</IfModule>
+
+
+# ── 1. YÖNETİM PANELİ KORUMASI ──────────────────────────────
+# Gerçek sunucu tarafı koruma. İstemci tarafı parola bunun yerini tutmaz.
+#
+# ETKİNLEŞTİRMEK İÇİN:
+#   1) Yerelde çalıştır:  node scripts/make-htpasswd.js
+#   2) Oluşan .htpasswd dosyasını FTP ile site köküne yükle
+#   3) Aşağıdaki bloğun başındaki # işaretlerini kaldır
+#   4) AuthUserFile yolunu sunucudaki GERÇEK mutlak yol ile değiştir
+#
+#<Files "admin.html">
+#  <IfModule mod_auth_basic.c>
+#    AuthType Basic
+#    AuthName "FutbolZone Yonetim Paneli"
+#    Require valid-user
+#  </IfModule>
+#</Files>
+
+
+# ── 2. GİZLİ DOSYALARA ERİŞİMİ ENGELLE ──────────────────────
+# .htaccess, .htpasswd, .git, yedekler, devir teslim belgesi vb.
+<FilesMatch "^\.(htaccess|htpasswd|user\.ini|env|git)">
+  Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(md|log|bak|backup|sql|ini|sh|ps1)$">
+  Require all denied
+</FilesMatch>
+
+# players.js yedekleri (players.backup-*.js) sunucuya gitmemeli,
+# yanlışlıkla gittiyse de erişilemesin
+<FilesMatch "^players\.backup-">
+  Require all denied
+</FilesMatch>
+
+# Yerel Node.js araçları klasörü
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^scripts/ - [F,L]
+</IfModule>
+
+# Dizin listelemeyi kapat
+<IfModule mod_autoindex.c>
+  Options -Indexes
+</IfModule>
+
+
+# ── 3. HTTPS ZORLAMA ────────────────────────────────────────
+# Site Cloudflare arkasında olduğu için X-Forwarded-Proto kontrol edilir.
+# Yalnızca proxy'den GELMEYEN düz HTTP istekleri yönlendirilir —
+# aksi halde sonsuz döngü oluşur.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:X-Forwarded-Proto} =http
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+</IfModule>
+
+
+# ── 4. GÜVENLİK BAŞLIKLARI ──────────────────────────────────
+<IfModule mod_headers.c>
+  # Sonda: bu dosyanın çalışıp çalışmadığını gösterir
+  Header always set X-FZ-Htaccess "active"
+
+  # MIME tipi tahminini engelle
+  Header always set X-Content-Type-Options "nosniff"
+
+  # Clickjacking koruması
+  Header always set X-Frame-Options "SAMEORIGIN"
+
+  # Referrer bilgisini sınırla
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Gereksiz tarayıcı izinlerini kapat
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
+
+  # HSTS — 1 yıl. HTTPS'in kalıcı çalıştığından emin olduktan sonra açın.
+  # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+  # Sunucu sürüm bilgisini gizle
+  Header unset X-Powered-By
+  Header always unset X-Powered-By
+
+  # Yönetim paneli asla önbelleğe alınmasın ve indekslenmesin
+  <FilesMatch "admin\.html$">
+    Header always set Cache-Control "no-store, no-cache, must-revalidate, private"
+    Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+  </FilesMatch>
+</IfModule>
+
+
+# ── 5. İÇERİK TÜRLERİ ───────────────────────────────────────
+<IfModule mod_mime.c>
+  AddType application/javascript          .js
+  AddType application/json                .json
+  AddType image/svg+xml                   .svg
+  AddType image/webp                      .webp
+  AddType font/woff2                      .woff2
+  AddType application/manifest+json        .webmanifest
+  AddCharset UTF-8 .html .css .js .json .xml .txt
+</IfModule>
+
+
+# ── 6. SIKIŞTIRMA ───────────────────────────────────────────
+# players.js 400 KB — sıkıştırma ile ~80 KB'ye iner.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/x-javascript
+  AddOutputFilterByType DEFLATE application/json application/xml
+  AddOutputFilterByType DEFLATE image/svg+xml font/woff2
+</IfModule>
+
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/xml
+  AddOutputFilterByType BROTLI_COMPRESS application/javascript application/json
+  AddOutputFilterByType BROTLI_COMPRESS image/svg+xml
+</IfModule>
+
+
+# ── 7. TARAYICI ÖNBELLEĞİ ───────────────────────────────────
+# HTML her zaman taze olsun (SEO/meta değişiklikleri hemen görünsün).
+# JS/CSS uzun süre önbellekte kalsın — sürüm ?v= ile yönetiliyor.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault                          "access plus 1 week"
+
+  ExpiresByType text/html                 "access plus 0 seconds"
+  ExpiresByType application/json          "access plus 1 hour"
+  ExpiresByType text/xml                  "access plus 1 day"
+
+  ExpiresByType text/css                  "access plus 1 month"
+  ExpiresByType application/javascript    "access plus 1 month"
+
+  ExpiresByType image/png                 "access plus 6 months"
+  ExpiresByType image/jpeg                "access plus 6 months"
+  ExpiresByType image/webp                "access plus 6 months"
+  ExpiresByType image/svg+xml             "access plus 6 months"
+  ExpiresByType image/x-icon              "access plus 1 year"
+  ExpiresByType font/woff2                "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|json)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(png|jpg|jpeg|webp|svg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=15552000, immutable"
+  </FilesMatch>
+
+  # Yönetim paneli scriptleri sık güncellenir — asla önbelleğe alınmasın
+  <FilesMatch "^admin(-auth)?\.js$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, private"
+  </FilesMatch>
+</IfModule>
+
+
+# ── 8. HATA SAYFALARI ───────────────────────────────────────
+ErrorDocument 404 /404.html
+ErrorDocument 502 /502.html
+
+
+# ── 9. ETag KAPAT ───────────────────────────────────────────
+# Last-Modified + Cache-Control yeterli; ETag çoklu sunucuda soruna yol açar.
+<IfModule mod_headers.c>
+  Header unset ETag
+</IfModule>
+FileETag None

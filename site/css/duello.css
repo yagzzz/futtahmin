@@ -1,0 +1,189 @@
+﻿/* =============================================
+   FUT TAHMIN - DUELLO MODU STİLLERİ
+   ============================================= */
+
+.duello-main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+.duello-screen { display: none; animation: fadeIn 0.3s ease; }
+.duello-screen.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── Landing ─────────────────────────────── */
+.duello-hero { text-align: center; margin-bottom: 32px; }
+.duello-hero-icon { font-size: 56px; margin-bottom: 12px; }
+.duello-hero h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+.duello-hero-sub { color: var(--text-secondary); font-size: 15px; line-height: 1.6; max-width: 520px; margin: 0 auto; }
+
+.duello-choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 640px) { .duello-choice-grid { grid-template-columns: 1fr; } }
+
+.duello-choice-card {
+  background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg);
+  padding: 24px; text-align: center;
+}
+.choice-icon { font-size: 32px; color: var(--accent-green); margin-bottom: 12px; }
+.duello-choice-card h3 { font-size: 18px; margin-bottom: 6px; }
+.duello-choice-card p { color: var(--text-secondary); font-size: 13px; margin-bottom: 16px; }
+
+.join-input-row { display: flex; gap: 8px; }
+.join-input-row input {
+  flex: 1; background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+  padding: 10px 12px; color: var(--text-primary); font-size: 15px; text-transform: uppercase; letter-spacing: 2px; text-align: center;
+}
+
+.btn-primary, .btn-secondary {
+  border-radius: var(--radius-sm); padding: 10px 20px; font-weight: 600; font-size: 14px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: var(--transition);
+}
+.btn-primary { background: var(--accent-green); color: #06210d; }
+.btn-primary:hover { background: var(--accent-green-light); }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-secondary { background: var(--bg-hover); color: var(--text-primary); border: 1px solid var(--border-color); }
+.btn-secondary:hover { background: var(--bg-input); }
+.btn-large { width: 100%; padding: 14px; font-size: 16px; margin-top: 8px; }
+.btn-pass-round { color: var(--text-secondary); }
+
+.duello-status-msg { text-align: center; margin-top: 16px; font-size: 14px; min-height: 20px; }
+
+/* ── Bağlantı Durumu ─────────────────────── */
+.room-badge, .conn-status {
+  display: flex; align-items: center; gap: 6px; background: var(--bg-hover);
+  border: 1px solid var(--border-color); border-radius: var(--radius-full); padding: 6px 14px; font-size: 13px; font-weight: 700;
+}
+.conn-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-green); display: inline-block; }
+
+/* ── Ayarlar Ekranı ──────────────────────── */
+.settings-card, .waiting-card {
+  background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 28px;
+}
+.room-code-display {
+  display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 8px;
+  background: var(--bg-secondary); border-radius: var(--radius-md); padding: 16px;
+}
+.room-code-label { color: var(--text-secondary); font-size: 13px; }
+.room-code-value { font-size: 28px; font-weight: 900; letter-spacing: 4px; color: var(--accent-gold); }
+.btn-copy { background: var(--bg-hover); border-radius: var(--radius-sm); padding: 8px 10px; color: var(--text-primary); }
+.settings-hint { text-align: center; color: var(--text-secondary); font-size: 14px; margin: 12px 0 20px; }
+
+.settings-grid { display: grid; gap: 20px; margin-bottom: 20px; }
+.settings-group label { display: block; font-weight: 700; margin-bottom: 8px; font-size: 14px; }
+.settings-group-wide { grid-column: 1 / -1; }
+
+.pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+  background: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-secondary);
+  border-radius: var(--radius-full); padding: 8px 16px; font-size: 13px; font-weight: 600; transition: var(--transition);
+}
+.pill.active { background: var(--accent-green); border-color: var(--accent-green); color: #06210d; }
+.pill:hover:not(.active) { border-color: var(--accent-green); color: var(--text-primary); }
+
+.league-check-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.league-check {
+  display: flex; align-items: center; gap: 8px; background: var(--bg-input); border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm); padding: 8px 12px; font-size: 13px; cursor: pointer;
+}
+.league-check input { accent-color: var(--accent-green); }
+
+.waiting-card { text-align: center; }
+.waiting-spinner {
+  width: 40px; height: 40px; border: 4px solid var(--border-color); border-top-color: var(--accent-green);
+  border-radius: 50%; margin: 0 auto 16px; animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Skor Çubuğu ─────────────────────────── */
+.scoreboard-bar {
+  position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+  background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md);
+  padding: 12px 20px; margin-bottom: 20px;
+}
+.score-side { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.score-name { font-size: 12px; color: var(--text-secondary); }
+.score-value { font-size: 24px; font-weight: 900; color: var(--accent-green); }
+.score-mid { font-weight: 700; color: var(--text-secondary); font-size: 13px; }
+
+/* ── Takım Seçimi ────────────────────────── */
+.pick-card, .guess-card, .result-card, .gameover-card {
+  background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 28px; text-align: center;
+}
+.pick-hint { color: var(--text-secondary); font-size: 14px; margin: 8px 0 20px; }
+.club-autocomplete-wrap, .guess-autocomplete-wrap { position: relative; margin-bottom: 8px; }
+.club-autocomplete-wrap input, .guess-autocomplete-wrap input {
+  width: 100%; background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+  padding: 14px 16px; color: var(--text-primary); font-size: 16px; text-align: center;
+}
+.club-suggestions, .guess-suggestions {
+  position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-secondary); border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm); max-height: 200px; overflow-y: auto; z-index: 20; text-align: left;
+}
+.suggestion-item { padding: 10px 14px; cursor: pointer; font-size: 14px; }
+.suggestion-item:hover { background: var(--bg-hover); }
+.suggestion-item small { color: var(--text-muted); }
+.pick-status { margin-top: 12px; font-size: 13px; min-height: 18px; }
+
+/* ── Tahmin Ekranı ───────────────────────── */
+.matchup-row { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 8px; }
+.matchup-club { font-size: 20px; font-weight: 800; color: var(--accent-gold); flex: 1; }
+.matchup-vs { font-weight: 900; color: var(--text-muted); font-size: 14px; }
+.matchup-question { color: var(--text-secondary); font-size: 14px; margin-bottom: 20px; }
+
+.timer-wrap { margin-bottom: 20px; }
+.timer-bar { height: 8px; background: var(--bg-input); border-radius: var(--radius-full); overflow: hidden; margin-bottom: 6px; }
+.timer-fill { height: 100%; background: var(--accent-green); transition: width 0.2s linear, background 0.3s; }
+.timer-text { font-weight: 700; font-size: 13px; color: var(--text-secondary); }
+
+.guess-log { margin-top: 20px; max-height: 180px; overflow-y: auto; text-align: left; }
+.guess-log-item { padding: 8px 12px; border-radius: var(--radius-sm); margin-bottom: 6px; font-size: 13px; }
+.guess-log-item.correct { background: var(--accent-green-glow); color: var(--accent-green-light); }
+.guess-log-item.wrong { background: rgba(248,81,73,0.1); color: var(--accent-red); }
+
+.btn-buzzer {
+  width: 100%; padding: 30px; font-size: 24px; font-weight: 900; background: var(--danger); color: #fff;
+  border-radius: var(--radius-lg); transition: var(--transition);
+}
+.btn-buzzer:hover:not(:disabled) { background: #ff6a5f; transform: scale(1.02); }
+.btn-buzzer:disabled { opacity: 0.4; cursor: not-allowed; }
+.buzzer-status { margin-top: 14px; font-size: 14px; color: var(--text-secondary); min-height: 18px; }
+
+/* ── Tur Sonucu / Oyun Sonu ──────────────── */
+.result-icon, .gameover-icon { font-size: 48px; margin-bottom: 8px; }
+.valid-answers-box {
+  background: var(--bg-secondary); border-radius: var(--radius-md); padding: 14px; margin: 16px 0;
+  font-size: 13px; color: var(--text-secondary); text-align: left; line-height: 1.6;
+}
+
+.final-score-row { display: flex; justify-content: center; gap: 40px; margin: 20px 0; }
+.final-score-side { display: flex; flex-direction: column; align-items: center; }
+.final-score-name { color: var(--text-secondary); font-size: 14px; }
+.final-score-value { font-size: 40px; font-weight: 900; color: var(--accent-gold); }
+.gameover-actions { display: flex; gap: 12px; justify-content: center; margin-top: 12px; }
+
+/* ── Bağlantı Koptu Banner ───────────────── */
+.disconnect-banner {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: var(--bg-card); border: 1px solid var(--accent-red); border-radius: var(--radius-md);
+  padding: 14px 20px; display: flex; align-items: center; gap: 14px; z-index: 100;
+  box-shadow: var(--shadow-lg); font-size: 14px;
+}
+.btn-sm { padding: 6px 14px; font-size: 12px; }
+
+/* Inputs and long club names must shrink within narrow device layouts. */
+.join-input-row input { min-width: 0; width: 100%; }
+.join-input-row button { flex-shrink: 0; }
+.duello-main input { box-sizing: border-box; }
+.matchup-club, .league-check, .valid-answers-box { min-width: 0; overflow-wrap: anywhere; }
+.gameover-actions { flex-wrap: wrap; }
+#duelResultStatus { margin: 1rem 0; text-align: center; overflow-wrap: anywhere; }
+#duelLeaveBtn { white-space: normal; }
+@media (max-width: 420px) {
+  .duello-choice-card, .settings-card, .waiting-card, .pick-card, .guess-card, .result-card, .gameover-card { padding: 16px; }
+  .room-code-display { flex-wrap: wrap; padding: 10px; gap: 8px; }
+  .league-check-grid { grid-template-columns: minmax(0, 1fr); }
+  .matchup-row { gap: 8px; }
+  .matchup-club { font-size: 17px; }
+  .game-nav-right { flex-wrap: wrap; }
+}

@@ -1,0 +1,126 @@
+{
+  "site": {
+    "name": "Fut Tahmin",
+    "baseUrl": "https://futtahmin.com",
+    "defaultImage": "https://futtahmin.com/favicon.png",
+    "locale": "tr_TR",
+    "themeColor": "#142620"
+  },
+  "analytics": {
+    "provider": "none",
+    "googleAnalyticsId": "",
+    "googleAdsenseId": "",
+    "googleSiteVerification": "",
+    "cloudflareToken": "",
+    "umamiSrc": "",
+    "umamiWebsiteId": "",
+    "goatcounterCode": ""
+  },
+  "pages": {
+    "index.html": {
+      "title": "Futbol Bilgi Oyunları: Tahmin, Düello, Menajer | Fut Tahmin",
+      "description": "Bulanık fotoğraftan futbolcu bul, iki kulübün ortak oyuncusunu tahmin et veya açık artırmayla kadro kur. Fut Tahmin oyunları ve pratik Türkçe rehberler.",
+      "canonical": "/",
+      "type": "website"
+    },
+    "tahmin.html": {
+      "title": "Oyuncu Tahmini – Fotoğraftan Futbolcuyu Bul | Fut Tahmin",
+      "description": "Bulanık fotoğraftan futbolcuyu bul. İpuçlarını kullan, zorluk seviyeni seç ve serbest oyuncu tahmini oyna.",
+      "canonical": "/tahmin.html",
+      "type": "website"
+    },
+    "gunluk-tahmin.html": {
+      "title": "Günlük Tahmin – Günün Futbolcusunu Bul | Fut Tahmin",
+      "description": "Her gün tek futbolcu, altı tahmin hakkı. Günlük Fut Tahmin oyununu tamamla ve yarın yeni oyuncuyla tekrar dene.",
+      "canonical": "/gunluk-tahmin.html",
+      "type": "website"
+    },
+    "draft.html": {
+      "title": "Menajer Ligi – Kadro Kur, Ligde Yarış | Fut Tahmin",
+      "description": "Açık artırmayla futbol kadrosu kur. Takım sayısını, bütçeyi ve kadro kurallarını belirle; taktiklerini lig simülasyonunda dene.",
+      "canonical": "/draft.html",
+      "type": "website"
+    },
+    "duello.html": {
+      "title": "Düello – Ortak Futbolcuyu Bul | Fut Tahmin",
+      "description": "Arkadaşınla bir düello odasında buluş. İki kulüpte de oynamış ortak futbolcuyu rakibinden önce tahmin et.",
+      "canonical": "/duello.html",
+      "type": "website"
+    },
+    "connections.html": {
+      "title": "Futbol Bağlantıları: 4 Oyuncuyu Grupla | Fut Tahmin",
+      "description": "Futbol Bağlantılarında 16 oyuncu arasındaki dört gizli grubu bul. Kulüp, lig, mevki ve kariyer geçmişi üzerinden özgün futbol bulmacasını çöz.",
+      "canonical": "/connections.html",
+      "type": "website"
+    },
+    "bingo.html": {
+      "title": "Futbol Bingo: Oyuncuyu Kategoriyle Eşleştir | Fut Tahmin",
+      "description": "Futbol Bingo kartında gelen oyuncuyu doğru kategoriyle eşleştir. Lig, mevki, yaş ve kariyer ipuçlarını kullanarak satırını tamamla.",
+      "canonical": "/bingo.html",
+      "type": "website"
+    },
+    "heatmap.html": {
+      "title": "Futbol Isı Haritası: Kategorileri Oyuncuyla Aç | Fut Tahmin",
+      "description": "Futbol Isı Haritasında oyuncuların lig, mevki, yaş ve kariyer bilgileriyle kategori alanlarını aç. Komşu eşleşmelerle kombo yap.",
+      "canonical": "/heatmap.html",
+      "type": "website"
+    },
+    "tikitoe.html": {
+      "title": "Tiki Taka Toe: Aynı Cihazda Futbol Oyunu | Fut Tahmin",
+      "description": "Tiki Taka Toe ile aynı cihazda futbol kategorilerine uygun oyuncuları seç ve üçlü çizgiyi tamamla. Kısa, sıra tabanlı iki kişilik futbol oyunu.",
+      "canonical": "/tikitoe.html",
+      "type": "website"
+    },
+    "pack11.html": {
+      "title": "Paket 11: Futbolcu Kartlarından Kadro Kur | Fut Tahmin",
+      "description": "Paket 11’de mevkiye uygun futbolcuları seçerek 11 kişilik bir kadro kur. Seçimler yalnızca kayıtlı lig, kulüp ve mevki bilgilerine dayanır.",
+      "canonical": "/pack11.html",
+      "type": "website"
+    },
+    "oyuncu-tahmini-rehberi.html": {
+      "title": "Bulanık Fotoğraftan Futbolcu Bulma Rehberi | Fut Tahmin",
+      "description": "Oyuncu Tahmininde fotoğraf, milliyet, mevki ve lig ipuçlarını birlikte kullan. İlk tahmin, aday eleme ve günlük oyun için uygulanabilir öneriler.",
+      "canonical": "/oyuncu-tahmini-rehberi.html",
+      "type": "article"
+    },
+    "duello-rehberi.html": {
+      "title": "Düello Rehberi: İki Kulübün Ortak Oyuncusu | Fut Tahmin",
+      "description": "Futbol düellosunda ortak oyuncuyu kariyer geçmişinden bul. Oda hazırlığı, takım seçimi, cevap biçimleri ve bağlantı sorunları için pratik rehber.",
+      "canonical": "/duello-rehberi.html",
+      "type": "article"
+    },
+    "menajer-ligi-rehberi.html": {
+      "title": "Menajer Ligi Rehberi: Draft, Bütçe ve Kadro | Fut Tahmin",
+      "description": "Açık artırmada teklif sınırı belirle, boş mevkiler için bütçe ayır, yedekleri ve dizilişi planla. Fut Tahmin Menajer Ligi için adım adım kadro rehberi.",
+      "canonical": "/menajer-ligi-rehberi.html",
+      "type": "article"
+    },
+    "privacy.html": {
+      "title": "Gizlilik, Oturum ve Reklam Tercihleri | Fut Tahmin",
+      "description": "Fut Tahminde hesap ve oyun verileri, oturum çerezi, dış görsel ve oda bağlantıları ile isteğe bağlı reklamların nasıl ele alındığını öğren.",
+      "canonical": "/privacy.html",
+      "type": "website"
+    },
+    "terms.html": {
+      "title": "Kullanım Koşulları ve Oyun Kuralları | Fut Tahmin",
+      "description": "Fut Tahmin oyunlarının eğlence amacı, hesap güvenliği, adil kullanım, veri sınırları ve sponsorlu bağlantılar hakkında temel kullanım koşulları.",
+      "canonical": "/terms.html",
+      "type": "website"
+    },
+    "contact.html": {
+      "title": "İletişim ve Veri Düzeltme Bildirimleri | Fut Tahmin",
+      "description": "Oyun hatası, futbolcu kaydı düzeltmesi, gizlilik veya içerik hakkı bildirimi için hangi bilgileri hazırlaman gerektiğini ve mevcut iletişim sınırlarını öğren.",
+      "canonical": "/contact.html",
+      "type": "website"
+    }
+  },
+  "robots": {
+    "allowAll": true,
+    "disallowPaths": [
+      "/api/",
+      "/admin",
+      "/scripts/",
+      "/instance/"
+    ]
+  }
+}

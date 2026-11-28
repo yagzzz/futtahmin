@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /scripts/
+Disallow: /instance/
+
+Sitemap: https://futtahmin.com/sitemap.xml
